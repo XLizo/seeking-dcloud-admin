@@ -1,0 +1,328 @@
+import { createRouter, createWebHashHistory } from 'vue-router'
+import type { RouteRecordRaw } from 'vue-router'
+import type { App } from 'vue'
+// import { Layout, getParentLayout } from '@/utils/routerHelper'
+import { Layout } from '@/utils/routerHelper'
+import { useI18n } from '@/hooks/web/useI18n'
+// import layout from '@/layout/Layout.vue'
+
+const { t } = useI18n()
+
+export const constantRouterMap: AppRouteRecordRaw[] = [
+  {
+    path: '/',
+    component: Layout,
+    redirect: '/log',
+    name: 'Root',
+    meta: {
+      hidden: true
+    }
+  },
+  {
+    path: '/redirect',
+    component: Layout,
+    name: 'Redirect',
+    children: [
+      {
+        path: '/redirect/:path(.*)',
+        name: 'Redirect',
+        component: () => import('@/views/Redirect/Redirect.vue'),
+        meta: {}
+      }
+    ],
+    meta: {
+      hidden: true,
+      noTagsView: true
+    }
+  },
+  {
+    path: '/login',
+    component: () => import('@/views/Login/Login.vue'),
+    name: 'Login',
+    meta: {
+      hidden: true,
+      title: t('router.login'),
+      noTagsView: true
+    }
+  },
+  {
+    path: '/404',
+    component: () => import('@/views/Error/404.vue'),
+    name: 'NoFind',
+    meta: {
+      hidden: true,
+      title: '404',
+      noTagsView: true
+    }
+  }
+]
+
+export const asyncRouterMap: AppRouteRecordRaw[] = [
+  {
+    path: '/index',
+    component: Layout,
+    redirect: '/index/index',
+    name: 'Index',
+    meta: {
+      icon: 'svg-icon:index',
+      title: '首页'
+    },
+    children: [
+      {
+        path: 'index',
+        name: 'IndexData',
+        component: () => import('@/views/index/index/index.vue'),
+        meta: {
+          title: '首页'
+        }
+      },
+      {
+        path: 'noticeList',
+        name: 'NoticeList',
+        component: () => import('@/views/index/noticeList/index.vue'),
+        meta: {
+          title: '公告列表'
+        }
+      },
+      {
+        path: 'notice',
+        name: 'Notice',
+        component: () => import('@/views/index/notice/index.vue'),
+        meta: {
+          title: '发布公告'
+        }
+      }
+    ]
+  },
+  {
+    path: '/log',
+    component: Layout,
+    redirect: '/log/fund',
+    name: 'Log',
+    meta: {
+      title: '日志',
+      icon: 'svg-icon:log'
+    },
+    children: [
+      {
+        path: 'fund',
+        name: 'FundLog',
+        component: () => import('@/views/log/fund/index.vue'),
+        meta: {
+          title: '物资日志'
+        }
+      },
+      {
+        path: 'requestLog',
+        name: 'RequestLog',
+        component: () => import('@/views/log/requestLog/index.vue'),
+        meta: {
+          title: '请求日志'
+        }
+      },
+      {
+        path: 'actionLog',
+        name: 'ActionLog',
+        component: () => import('@/views/log/actionLog/index.vue'),
+        meta: {
+          title: '活动日志'
+        }
+      }
+    ]
+  },
+  {
+    path: '/user',
+    component: Layout,
+    redirect: '/user/upRelation',
+    name: 'user',
+    meta: {
+      title: '用户',
+      icon: 'svg-icon:user'
+    },
+    children: [
+      {
+        path: 'userList',
+        name: 'UserList',
+        component: () => import('@/views/user/userList/index.vue'),
+        meta: {
+          title: '用户列表'
+        }
+      },
+      {
+        path: 'cheatList',
+        name: 'CheatList',
+        component: () => import('@/views/user/cheatList/index.vue'),
+        meta: {
+          title: '作弊用户列表'
+        }
+      },
+      {
+        path: 'whiteList',
+        name: 'WhiteList',
+        component: () => import('@/views/user/whiteList/index.vue'),
+        meta: {
+          title: '试炼白名单管理'
+        }
+      },
+      // {
+      //   path: 'banList',
+      //   name: 'BanList',
+      //   component: () => import('@/views/user/banList/index.vue'),
+      //   meta: {
+      //     title: '封禁列表'
+      //   }
+      // },
+      {
+        path: 'upRelation',
+        name: 'UpRelation',
+        component: () => import('@/views/user/upRelation/index.vue'),
+        meta: {
+          title: '上级查询'
+        }
+      },
+      {
+        path: 'prop',
+        name: 'UserPropSetting',
+        component: () => import('@/views/user/prop/index.vue'),
+        meta: {
+          title: '道具设置'
+        }
+      },
+      {
+        path: 'widthDraw',
+        name: 'WidthDrawList',
+        component: () => import('@/views/user/widthDraw/index.vue'),
+        meta: {
+          title: '提现申请列表'
+        }
+      }
+      // {
+      //   path: 'statistics',
+      //   name: 'Statistics',
+      //   component: () => import('@/views/user/statistics/index.vue'),
+      //   meta: {
+      //     title: '元宝统计'
+      //   }
+      // }
+      // {
+      //   path: 'setAlipay',
+      //   name: 'SetAlipay',
+      //   component: () => import('@/views/user/setAlipay/index.vue'),
+      //   meta: {
+      //     title: '设置支付宝账号'
+      //   }
+      // }
+    ]
+  },
+  {
+    name: 'businessman',
+    path: '/businessman',
+    component: Layout,
+    redirect: '/businessman/list',
+    meta: {
+      title: '服务商管理',
+      icon: 'svg-icon:businessman'
+    },
+    children: [
+      {
+        path: 'list',
+        name: 'BusinessmanList',
+        component: () => import('@/views/businessman/list/index.vue'),
+        meta: {
+          title: '服务商列表'
+        }
+      },
+      {
+        path: 'apply',
+        name: 'BusinessmanApplyList',
+        component: () => import('@/views/businessman/apply/index.vue'),
+        meta: {
+          title: '服务商申请列表'
+        }
+      },
+      {
+        path: 'apply',
+        name: 'BusinessmanApplyList',
+        component: () => import('@/views/businessman/statistics/index.vue'),
+        meta: {
+          title: '元宝统计'
+        }
+      }
+    ]
+  },
+  {
+    path: '/setting',
+    component: Layout,
+    redirect: '/setting/land',
+    name: 'setting',
+    meta: {
+      title: '设置',
+      icon: 'svg-icon:log'
+    },
+    children: [
+      {
+        path: 'cheatSet',
+        name: 'CheatSetCheatSet',
+        component: () => import('@/views/setting/cheatSet/index.vue'),
+        meta: {
+          title: '防作弊设置'
+        }
+      },
+      {
+        path: 'clearToken',
+        name: 'ClearToken',
+        component: () => import('@/views/setting/clearToken/index.vue'),
+        meta: {
+          title: '重置token'
+        }
+      },
+      {
+        path: 'land',
+        name: 'LandSetting',
+        component: () => import('@/views/setting/land/index.vue'),
+        meta: {
+          title: '福地设置'
+        }
+      },
+      {
+        path: 'sign',
+        name: 'SignSetting',
+        component: () => import('@/views/setting/sign/index.vue'),
+        meta: {
+          title: '签到设置'
+        }
+      },
+      {
+        path: 'tree',
+        name: 'CutTreeSetting',
+        component: () => import('@/views/setting/tree/index.vue'),
+        meta: {
+          title: '砍树设置'
+        }
+      }
+    ]
+  }
+]
+
+const router = createRouter({
+  history: createWebHashHistory(),
+  strict: true,
+  routes: constantRouterMap as RouteRecordRaw[],
+  scrollBehavior: () => ({ left: 0, top: 0 })
+})
+
+export const resetRouter = (): void => {
+  const resetWhiteNameList = ['Redirect', 'Login', 'NoFind', 'Root']
+  router.getRoutes().forEach((route) => {
+    const { name } = route
+    if (name && !resetWhiteNameList.includes(name as string)) {
+      router.hasRoute(name) && router.removeRoute(name)
+    }
+  })
+}
+
+export const setupRouter = (app: App<Element>) => {
+  app.use(router)
+}
+
+export default router

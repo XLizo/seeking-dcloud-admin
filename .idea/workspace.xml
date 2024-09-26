@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="2bd544e1-45b7-4ecd-8680-d705f9a6fb4b" name="Changes" comment="增加公告">
+      <change afterPath="$PROJECT_DIR$/.env.serve" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/api/common/type.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/api/type.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/xTables/components/xDialog.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/xTables/components/xTableSlot.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/xTables/index.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/xTables/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.env.base" beforeDir="false" afterPath="$PROJECT_DIR$/.env.base" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.env.dev" beforeDir="false" afterPath="$PROJECT_DIR$/.env.dev" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.env.pro" beforeDir="false" afterPath="$PROJECT_DIR$/.env.pro" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/businessman/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/businessman/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/businessman/type.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/businessman/type.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/common/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/common/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/index/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/index/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/index/type.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/index/type.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/axios/service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/axios/service.ts" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="JavaScript File" />
+        <option value="tsconfig.json" />
+        <option value="Vue Composition API Component" />
+        <option value="TypeScript File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="master" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;ATMOSER&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/ATMOSER/xyj-admin.git&quot;,
+    &quot;accountId&quot;: &quot;ca85bd64-4398-4af6-94af-0e1074505e35&quot;
+  }
+}</component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 4
+}</component>
+  <component name="ProjectId" id="2iPOZAPazkHP3ixOaIBhQM30Ggj" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="autoscrollFromSource" value="true" />
+    <option name="autoscrollToSource" value="true" />
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="openDirectoriesWithSingleClick" value="true" />
+    <option name="showExcludedFiles" value="false" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;E:/project/seeking_admin/src/components/xTables&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.standard&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.stylelint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.standard&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.stylelint&quot;: &quot;E:\\coding\\xyj-admin\\node_modules\\stylelint&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;npm.build:dev.executor&quot;: &quot;Run&quot;,
+    &quot;npm.build:pro.executor&quot;: &quot;Run&quot;,
+    &quot;npm.clean:cache.executor&quot;: &quot;Run&quot;,
+    &quot;npm.dev.executor&quot;: &quot;Run&quot;,
+    &quot;npm.i.executor&quot;: &quot;Run&quot;,
+    &quot;npm.lint:eslint.executor&quot;: &quot;Run&quot;,
+    &quot;npm.lint:format.executor&quot;: &quot;Run&quot;,
+    &quot;npm.serve:dev.executor&quot;: &quot;Run&quot;,
+    &quot;npm.serve:pro.executor&quot;: &quot;Run&quot;,
+    &quot;npm.serve:test.executor&quot;: &quot;Run&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;settings.sync&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;E:\\project\\seeking_admin\\node_modules\\typescript\\lib&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  },
+  &quot;keyToStringList&quot;: {
+    &quot;vue.recent.templates&quot;: [
+      &quot;Vue Composition API Component&quot;
+    ]
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="E:\project\seeking_admin\src\components\xTables" />
+      <recent name="E:\coding\seeking_admin\src\views\user\userList" />
+      <recent name="E:\coding\seeking_admin\src\views\user\setAlipay" />
+      <recent name="E:\coding\seeking_admin\src\views\businessman\statistics" />
+      <recent name="E:\coding\seeking_admin\src\views\user\widthDraw" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="E:\coding\seeking_admin\src\views\user" />
+      <recent name="E:\coding\seeking_admin\src\views\log" />
+      <recent name="E:\coding\seeking_admin\src\views\businessman\list" />
+      <recent name="E:\coding\xyj-admin\src\api\index" />
+      <recent name="E:\coding\xyj-admin\src\views\setting\land" />
+    </key>
+  </component>
+  <component name="RunManager" selected="npm.build:pro">
+    <configuration name="build:pro" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="build:pro" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <configuration name="dev" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="dev" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <configuration name="serve:dev" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="serve:dev" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <configuration name="serve:pro" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="serve:pro" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <configuration name="serve:test" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="serve:test" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="npm.build:pro" />
+        <item itemvalue="npm.dev" />
+        <item itemvalue="npm.serve:pro" />
+        <item itemvalue="npm.serve:test" />
+        <item itemvalue="npm.serve:dev" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-7c0b70fcd90d-JavaScript-WS-242.21829.149" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="2bd544e1-45b7-4ecd-8680-d705f9a6fb4b" name="Changes" comment="" />
+      <created>1719388798871</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1719388798871</updated>
+      <workItem from="1719388803495" duration="1209000" />
+      <workItem from="1719390033937" duration="495000" />
+      <workItem from="1719390539900" duration="317000" />
+      <workItem from="1719390902367" duration="14347000" />
+      <workItem from="1719545965414" duration="62000" />
+      <workItem from="1719546033184" duration="924000" />
+      <workItem from="1719552950591" duration="1224000" />
+      <workItem from="1719558616930" duration="1431000" />
+      <workItem from="1719560485902" duration="15000" />
+      <workItem from="1719560544268" duration="4456000" />
+      <workItem from="1719796005671" duration="1944000" />
+      <workItem from="1719799021601" duration="240000" />
+      <workItem from="1719799603092" duration="150000" />
+      <workItem from="1719799857951" duration="16454000" />
+      <workItem from="1719827098491" duration="6238000" />
+      <workItem from="1719883849134" duration="6421000" />
+      <workItem from="1719898548170" duration="1071000" />
+      <workItem from="1719899699162" duration="6261000" />
+      <workItem from="1719907553742" duration="32071000" />
+      <workItem from="1720057756408" duration="2498000" />
+      <workItem from="1720063824755" duration="15828000" />
+      <workItem from="1720492123921" duration="213000" />
+      <workItem from="1720492352707" duration="43000" />
+      <workItem from="1720492403430" duration="137000" />
+      <workItem from="1720492555367" duration="243000" />
+      <workItem from="1720493082093" duration="19102000" />
+      <workItem from="1720660215517" duration="3864000" />
+      <workItem from="1720678674208" duration="5452000" />
+      <workItem from="1720754820336" duration="4000" />
+      <workItem from="1720858770596" duration="8110000" />
+      <workItem from="1721021620019" duration="8461000" />
+      <workItem from="1721035802546" duration="61000" />
+      <workItem from="1721035890983" duration="1284000" />
+      <workItem from="1721037191113" duration="7471000" />
+      <workItem from="1721355076334" duration="9138000" />
+      <workItem from="1721706720586" duration="1273000" />
+      <workItem from="1721713269060" duration="6030000" />
+      <workItem from="1721784410409" duration="15984000" />
+      <workItem from="1721888897847" duration="5616000" />
+      <workItem from="1721956004977" duration="2294000" />
+      <workItem from="1722499470472" duration="15577000" />
+      <workItem from="1722845519574" duration="73000" />
+      <workItem from="1727235203411" duration="12035000" />
+    </task>
+    <task id="LOCAL-00001" summary="ops">
+      <option name="closed" value="true" />
+      <created>1719536954971</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1719536954971</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="UnknownFeatures">
+    <option featureType="dependencySupport" implementationName="javascript:npm:prettier" />
+    <option featureType="dependencySupport" implementationName="javascript:npm:unocss" />
+    <option featureType="dependencySupport" implementationName="javascript:npm:vite" />
+    <option featureType="dependencySupport" implementationName="javascript:npm:vue" />
+    <option featureType="dependencySupport" implementationName="javascript:npm:postcss" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="ops" />
+    <MESSAGE value="11" />
+    <MESSAGE value="增加公告" />
+    <option name="LAST_COMMIT_MESSAGE" value="增加公告" />
+  </component>
+</project>
