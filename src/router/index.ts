@@ -285,6 +285,14 @@ export const asyncRouterMap: AppRouteRecordRaw[] = [
         }
       },
       {
+        path: 'treeLevel',
+        name: 'TreeLevel',
+        component: () => import('@/views/setting/treeLevel/index.vue'),
+        meta: {
+          title: '仙树等级配置'
+        }
+      },
+      {
         path: 'land',
         name: 'LandSetting',
         component: () => import('@/views/setting/land/index.vue'),

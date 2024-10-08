@@ -104,8 +104,44 @@ const sms: CrudType = {
     }
   ]
 }
+// 仙树等级
+const treeLevel: CrudType = {
+  header: false,
+  menuWidth: 250,
+  cellBtn: true,
+  delBtn: false,
+  column: [
+    {
+      label: 'ID',
+      prop: 'id'
+    },
+    {
+      label: '等级',
+      prop: 'tree_level'
+    },
+    {
+      label: '升级所得元宝',
+      prop: 'yb_sum',
+      cell: true,
+      rules: [{ required: true, message: '请输入升级所得元宝', trigger: 'blur' }]
+    },
+    {
+      label: '砍树所得晶石',
+      prop: 'spar_sum',
+      cell: true,
+      rules: [{ required: true, message: '请输入砍树所得晶石', trigger: 'blur' }]
+    },
+    {
+      label: '特殊奖励概率',
+      prop: 'bonus_odds',
+      cell: true,
+      rules: [{ required: true, message: '请输入特殊奖励概率', trigger: 'blur' }]
+    }
+  ]
+}
 const settingCrud = {
   ad,
-  sms
+  sms,
+  treeLevel
 }
 export default settingCrud

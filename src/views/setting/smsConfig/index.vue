@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ContentWrap } from '@/components/ContentWrap'
-import { Ref, ref } from 'vue'
+import { onMounted, Ref, ref } from 'vue'
 import setting from '@/api/setting'
 import { ElMessage } from 'element-plus'
 
@@ -10,16 +10,30 @@ defineOptions({
 const cSelect = ref(0)
 const typeMap = ref({})
 const form: Ref<ReSmsConfigType> = ref({})
-const getConfig = async () => {
-  // 当前平台
-  const cType = await setting.sms()
+const first = ref(true)
+const init = async () => {
   // 类型
   const type = await setting.getSMSType()
   typeMap.value = type.data.sms_type
+}
+const getConfig = async (key) => {
+  console.log(form.value.key)
+  let cType = {
+    data: ''
+  }
+  if (first.value) {
+    cType = await setting.sms()
+    form.value.key = cType.data
+  } else {
+    cType.data = key
+    console.log(cType.data, '当前')
+  }
+  // 当前平台
+
   // 当前平台配置
-  const res = await setting.getSMSConfig({ key: 'aliSms' })
-  form.value.key = cType.data
-  form.value = res.data
+  const res = await setting.getSMSConfig({ key: cType.data })
+  form.value = { ...form.value, ...res.data }
+  first.value = false
 }
 const handleSubmit = async () => {
   let _form = {}
@@ -44,7 +58,19 @@ const handleSubmit = async () => {
 const handleClear = () => {
   form.value = {}
 }
-getConfig()
+const toggleSms = async (key) => {
+  await getConfig(key)
+  const res = await setting.setSms({ sms: form.value.key })
+  if (!res.code) {
+    ElMessage.success('设置成功')
+  } else {
+    ElMessage.error(res.msg)
+  }
+}
+onMounted(async () => {
+  await init()
+  await getConfig()
+})
 </script>
 
 <template>
@@ -53,12 +79,16 @@ getConfig()
       <el-form :model="form">
         <el-form-item :label="'短信平台'" :label-width="200">
           <el-radio-group v-model="form.key">
-            <el-radio :value="item.type" v-for="(item, index) in typeMap" :key="index">{{
-              item.title
-            }}</el-radio>
+            <el-radio
+              :value="item.type"
+              v-for="(item, index) in typeMap"
+              :key="index"
+              @click="toggleSms(item.type)"
+              >{{ item.title }}</el-radio
+            >
           </el-radio-group>
         </el-form-item>
-        <div v-if="form.key === 'aliSms'">
+        <div v-if="form.key === 'baoSms'">
           <el-form-item :label="'用户名'" :label-width="200" required>
             <el-input v-model="form.user_name" />
           </el-form-item>
@@ -69,7 +99,7 @@ getConfig()
             <el-input v-model="form.api_url" />
           </el-form-item>
         </div>
-        <div v-if="form.key === 'baoSms'">
+        <div v-if="form.key === 'aliSms'">
           <el-form-item :label="'access_key'" :label-width="200" required>
             <el-input v-model="form.access_key" />
           </el-form-item>

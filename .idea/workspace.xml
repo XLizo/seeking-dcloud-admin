@@ -4,29 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2bd544e1-45b7-4ecd-8680-d705f9a6fb4b" name="Changes" comment="增加公告">
-      <change afterPath="$PROJECT_DIR$/src/api/ad/index.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/api/ad/type.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/crud/setting/index.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/form/setting/ad.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/form/setting/config.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/form/setting/sms.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/store/modules/adConfig.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/views/setting/ad/index.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/views/setting/config/index.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/views/setting/smsConfig/index.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/views/setting/smsLog/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
+    <list default="true" id="2bd544e1-45b7-4ecd-8680-d705f9a6fb4b" name="Changes" comment="短信, 广告配置">
+      <change afterPath="$PROJECT_DIR$/src/views/setting/treeLevel/index.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/api/setting/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/setting/index.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/setting/type.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/setting/type.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/user/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/user/index.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/user/type.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/user/type.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/components/xTable/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/xTable/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/xTables/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/xTables/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/crud/user/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/crud/user/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/crud/setting/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/crud/setting/index.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/router/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/router/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/setting/smsConfig/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/setting/smsConfig/index.vue" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -38,8 +23,8 @@
       <list>
         <option value="JavaScript File" />
         <option value="tsconfig.json" />
-        <option value="Vue Composition API Component" />
         <option value="TypeScript File" />
+        <option value="Vue Composition API Component" />
       </list>
     </option>
   </component>
@@ -133,7 +118,7 @@
       <recent name="E:\coding\xyj-admin\src\views\setting\land" />
     </key>
   </component>
-  <component name="RunManager" selected="npm.dev">
+  <component name="RunManager" selected="npm.build:pro">
     <configuration name="build:pro" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
       <package-json value="$PROJECT_DIR$/package.json" />
       <command value="run" />
@@ -186,8 +171,8 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="npm.dev" />
         <item itemvalue="npm.build:pro" />
+        <item itemvalue="npm.dev" />
         <item itemvalue="npm.serve:pro" />
         <item itemvalue="npm.serve:test" />
         <item itemvalue="npm.serve:dev" />
@@ -254,7 +239,7 @@
       <workItem from="1727235203411" duration="12035000" />
       <workItem from="1727330090523" duration="51254000" />
       <workItem from="1727591525225" duration="7791000" />
-      <workItem from="1728349986498" duration="2137000" />
+      <workItem from="1728349986498" duration="14352000" />
     </task>
     <task id="LOCAL-00001" summary="ops">
       <option name="closed" value="true" />
@@ -264,7 +249,15 @@
       <option name="project" value="LOCAL" />
       <updated>1719536954971</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="短信, 广告配置">
+      <option name="closed" value="true" />
+      <created>1728353379001</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1728353379001</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -292,6 +285,7 @@
     <MESSAGE value="ops" />
     <MESSAGE value="11" />
     <MESSAGE value="增加公告" />
-    <option name="LAST_COMMIT_MESSAGE" value="增加公告" />
+    <MESSAGE value="短信, 广告配置" />
+    <option name="LAST_COMMIT_MESSAGE" value="短信, 广告配置" />
   </component>
 </project>

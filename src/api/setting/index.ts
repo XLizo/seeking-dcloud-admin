@@ -47,7 +47,23 @@ const getSMSType = (data) => {
 const sms = (data: SmsType) => {
   return request.post({ url: '/admin/config/getSmsControl', data })
 }
+// 设置平台短信
+const setSms = (data) => {
+  return request.post({ url: '/admin/config/smsControlSet', data })
+}
+//  仙树等级列表
+const getTreeLevelList = (data) => {
+  return request.post({ url: '/admin/tree', data })
+}
+// 保存仙树等级设置
+const saveTreeLevel = (data) => {
+  return request.post({ url: '/admin/tree/update', data })
+}
+
 const setting = {
+  getTreeLevelList,
+  saveTreeLevel,
+  setSms,
   LandEnterSet,
   signTimeSet,
   cutTree,

@@ -15,6 +15,7 @@ import { useAdConfig } from '@/store/modules/adConfig'
 import { adForm } from '@/form/setting/ad'
 import { CopyDocument, Edit } from '@element-plus/icons-vue'
 import { addAdType, editAdInfo } from '@/api/ad'
+import setting from '@/api/setting'
 const router = useRouter()
 defineOptions({
   name: 'XTable'
@@ -101,17 +102,31 @@ const userStatistic = reactive({
   list: []
 })
 const saveAction = (form, loading, done) => {
+  console.log('-------')
   console.log(form)
-  whiteAdd({ userId: form.userId, battleLevel: form.BattleLevel }).then((res) => {
-    loading()
-    if (res.code === 0) {
-      ElMessage.success('添加成功')
-      getData()
-    } else {
-      ElMessage.error(res.msg)
-    }
-    done()
-  })
+  if (props.title === '仙树配置') {
+    setting.saveTreeLevel({ id: form.id, ...form }).then((res) => {
+      loading()
+      if (res.code === 0) {
+        ElMessage.success('保存成功')
+        getData()
+      } else {
+        ElMessage.error(res.msg)
+      }
+      done()
+    })
+  } else {
+    whiteAdd({ userId: form.userId, battleLevel: form.BattleLevel }).then((res) => {
+      loading()
+      if (res.code === 0) {
+        ElMessage.success('添加成功')
+        getData()
+      } else {
+        ElMessage.error(res.msg)
+      }
+      done()
+    })
+  }
 }
 const getUserStatistic = async (userId) => {
   const res = await userGold({ userId: userId })
@@ -308,31 +323,38 @@ const adFormEl = ref()
 const adDialogTitle = ref('')
 // 添加广告位
 const addAdConfirm = async (form, done) => {
-  if (adDialogTitle.value === '增加广告位') {
-    const res = await addAdType(form)
-    if (res.code === 0) {
-      ElMessage.success('添加成功')
-      adFormEl.value.resetFields()
-      addAd.value = false
-      await getData()
-      setAliShow.value = false
-    } else {
-      console.error(res.msg)
-    }
+  const res = await addAdType(form)
+  if (res.code === 0) {
+    ElMessage.success('添加成功')
+    adFormEl.value.resetFields()
+    addAd.value = false
+    await getData()
+    setAliShow.value = false
   } else {
-    const res = await editAdInfo(form)
-    if (res.code === 0) {
-      ElMessage.success('修改成功')
-      adFormEl.value.resetFields()
-      delete adForms.value.id
-      addAd.value = false
-      await getData()
-      setAliShow.value = false
-    } else {
-      console.error(res.msg)
-    }
+    console.error(res.msg)
   }
-
+  done()
+}
+// 修改仙树
+const editTree = async (form, done, loading) => {
+  const _form = {}
+  _form.id = form.id
+  _form.bonus_odds = form.bonus_odds
+  _form.spar_sum = form.spar_sum
+  _form.yb_sum = form.yb_sum
+  loading()
+  const res = await setting.saveTreeLevel(_form)
+  if (res.code === 0) {
+    ElMessage.success('修改成功')
+    adFormEl.value.resetFields()
+    delete adForms.value.id
+    addAd.value = false
+    done()
+    setAliShow.value = false
+  } else {
+    await getData()
+    console.error(res.msg)
+  }
   done()
 }
 // 详情
@@ -355,6 +377,7 @@ const handleAdEdit = (row) => {
       :data="data?.list"
       v-model:page="data.page"
       @row-save="saveAction"
+      @row-update="editTree"
       @on-load="getData"
       @search-change="getData"
       @selection-change="selectionChange"
