@@ -596,6 +596,7 @@ const userStatisticsLog: CrudType = {
     }
   ]
 }
+// 用户列表
 const userList = {
   menu: true,
   header: false,
@@ -674,6 +675,24 @@ const userList = {
       ]
     },
     {
+      label: '短信状态',
+      prop: 'is_sms',
+      props: {
+        label: 'label',
+        value: 'value'
+      },
+      dicData: [
+        {
+          value: 0,
+          label: '受限'
+        },
+        {
+          value: 1,
+          label: '不受限'
+        }
+      ]
+    },
+    {
       label: '妖力',
       prop: 'power'
     },
@@ -722,10 +741,7 @@ const userList = {
     }
   ]
 }
-/* 				"id": 2,
-				"userId": 73,
-				"BattleLevel": 4,
-				"createdAt": "2024-08-05 16:04:45" */
+// 白名单
 const whiteList = {
   menu: true,
   editBtn: false,

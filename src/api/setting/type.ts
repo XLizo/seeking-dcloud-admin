@@ -17,3 +17,12 @@ interface CheatType {
   cocosabbr: string
   cheatOpen?: Boolean
 }
+interface ReSmsConfigType {
+  key: string
+  user_name: string
+  api_key: string
+  api_url: string
+  access_key: string
+  access_secret: string
+  sign_name: string
+}

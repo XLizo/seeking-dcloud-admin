@@ -241,8 +241,8 @@ export const asyncRouterMap: AppRouteRecordRaw[] = [
         }
       },
       {
-        path: 'apply',
-        name: 'BusinessmanApplyList',
+        path: 'statistics',
+        name: 'BStatistics',
         component: () => import('@/views/businessman/statistics/index.vue'),
         meta: {
           title: '元宝统计'
@@ -256,10 +256,18 @@ export const asyncRouterMap: AppRouteRecordRaw[] = [
     redirect: '/setting/land',
     name: 'setting',
     meta: {
-      title: '设置',
+      title: '应用相关',
       icon: 'svg-icon:log'
     },
     children: [
+      {
+        path: 'ad',
+        name: 'AdSetting',
+        component: () => import('@/views/setting/ad/index.vue'),
+        meta: {
+          title: '广告设置'
+        }
+      },
       {
         path: 'cheatSet',
         name: 'CheatSetCheatSet',
@@ -298,6 +306,30 @@ export const asyncRouterMap: AppRouteRecordRaw[] = [
         component: () => import('@/views/setting/tree/index.vue'),
         meta: {
           title: '砍树设置'
+        }
+      },
+      {
+        path: 'config',
+        name: 'SettingConfig',
+        component: () => import('@/views/setting/config/index.vue'),
+        meta: {
+          title: '应用配置'
+        }
+      },
+      {
+        path: 'smsLog',
+        name: 'SmsLog',
+        component: () => import('@/views/setting/smsLog/index.vue'),
+        meta: {
+          title: '短信日志'
+        }
+      },
+      {
+        path: 'smsConfig',
+        name: 'SMSConfig',
+        component: () => import('@/views/setting/smsConfig/index.vue'),
+        meta: {
+          title: '短信配置'
         }
       }
     ]

@@ -3,7 +3,7 @@ import { ContentWrap } from '@/components/ContentWrap'
 import { reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { formatTime } from '@/utils'
-import { userGold } from '@/api/user'
+import { userCancelSMS, userGold, userReal } from '@/api/user'
 import userCurd from '@/crud/user'
 import { fundConfig } from '@/api/log'
 import userForm from '@/form/user'
@@ -11,6 +11,10 @@ import { useRouter } from 'vue-router'
 import { userUnban, changeDirect, whiteAdd, whiteDelete } from '../../api/user/index'
 import { userAlipay } from '../../api/user/index'
 import { ElMessageBox } from 'element-plus'
+import { useAdConfig } from '@/store/modules/adConfig'
+import { adForm } from '@/form/setting/ad'
+import { CopyDocument, Edit } from '@element-plus/icons-vue'
+import { addAdType, editAdInfo } from '@/api/ad'
 const router = useRouter()
 defineOptions({
   name: 'XTable'
@@ -117,7 +121,8 @@ const getUserStatistic = async (userId) => {
   }
 }
 const handleDel = async () => {
-  if (elText.value === '封禁') {
+  console.log('这个')
+  if (elText.value === '封禁' || props.title === '广告设置') {
     const res = await props.delAction({ userIds: selectform.userId })
     if (res.code === 0) {
       ElMessage.success('成功')
@@ -128,6 +133,7 @@ const handleDel = async () => {
       dialogVisible.value = false
     }
   } else {
+    console.log('这个')
     const res = await userUnban({ userIds: selectform.userId })
     if (res.code === 0) {
       ElMessage.success('成功')
@@ -137,6 +143,27 @@ const handleDel = async () => {
       ElMessage.error(res.msg)
       dialogVisible.value = false
     }
+  }
+}
+const handleReal = async (id) => {
+  const res = await userReal({ id: id })
+  if (res.code === 0) {
+    ElMessage.success('实名成功')
+  } else {
+    ElMessage.error(res.msg)
+  }
+}
+const handleUserCancelSMS = async (id, is_sms) => {
+  const res = await userCancelSMS({ id: id, is_sms: String(Number(is_sms)) })
+  if (res.code === 0) {
+    if (!is_sms) {
+      ElMessage.success('取消成功')
+    } else {
+      ElMessage.success('还原成功')
+    }
+    await getData()
+  } else {
+    ElMessage.error(res.msg)
   }
 }
 const config = ref({})
@@ -151,11 +178,20 @@ if (props.title === '用户列表') {
 }
 const nickname = ref('')
 const propModal = ref(false)
+const addAd = ref(false)
 // 道具充值
 const propForm: { userId; propId; propNum } = reactive({
   userId: '',
   propId: '',
   propNum: ''
+})
+// 添加广告
+const adForms: ReqAddAType = ref({
+  id: undefined,
+  secret: undefined,
+  app_id: undefined,
+  type: undefined,
+  channel: undefined
 })
 const clear = () => {
   propForm.userId = ''
@@ -230,18 +266,85 @@ const addWhite = async () => {
 
 const rowDel = async (form) => {
   console.log(form)
-  ElMessageBox.confirm('确认要删除该数据吗?', '删除提示', {
-    type: 'warning'
-  }).then(() => {
-    whiteDelete({ id: form.id }).then((res) => {
-      if (res.code === 0) {
-        ElMessage.success('删除成功')
-        getData()
-      } else {
-        ElMessage.error(res.msg)
-      }
+  if (props.title === '广告设置') {
+    ElMessageBox.confirm('确认要删除该数据吗?', '删除提示', {
+      type: 'warning'
+    }).then(() => {
+      console.log(props.delAction)
+      props.delAction({ id: form.id }).then((res) => {
+        if (res.code === 0) {
+          ElMessage.success('删除成功')
+          getData()
+        } else {
+          ElMessage.error(res.msg)
+        }
+      })
     })
-  })
+  } else {
+    ElMessageBox.confirm('确认要删除该数据吗?', '删除提示', {
+      type: 'warning'
+    }).then(() => {
+      whiteDelete({ id: form.id }).then((res) => {
+        if (res.code === 0) {
+          ElMessage.success('删除成功')
+          getData()
+        } else {
+          ElMessage.error(res.msg)
+        }
+      })
+    })
+  }
+}
+const adConfig = useAdConfig()
+// 复制内容
+async function copyToClipboard(text) {
+  if (navigator.clipboard) {
+    await navigator.clipboard.writeText(text)
+    ElMessage.success('复制成功')
+  }
+}
+const adFormEl = ref()
+// 广告位弹框名称
+const adDialogTitle = ref('')
+// 添加广告位
+const addAdConfirm = async (form, done) => {
+  if (adDialogTitle.value === '增加广告位') {
+    const res = await addAdType(form)
+    if (res.code === 0) {
+      ElMessage.success('添加成功')
+      adFormEl.value.resetFields()
+      addAd.value = false
+      await getData()
+      setAliShow.value = false
+    } else {
+      console.error(res.msg)
+    }
+  } else {
+    const res = await editAdInfo(form)
+    if (res.code === 0) {
+      ElMessage.success('修改成功')
+      adFormEl.value.resetFields()
+      delete adForms.value.id
+      addAd.value = false
+      await getData()
+      setAliShow.value = false
+    } else {
+      console.error(res.msg)
+    }
+  }
+
+  done()
+}
+// 详情
+const handleAdEdit = (row) => {
+  console.log(row, 'row')
+  addAd.value = true
+  adForms.value.id = row.id
+  adForms.value.channel = row.channel
+  adForms.value.type = row.type
+  adForms.value.app_id = row.app_id
+  adForms.value.secret = row.secret
+  adDialogTitle.value = '广告位编辑'
 }
 </script>
 
@@ -268,9 +371,23 @@ const rowDel = async (form) => {
           icon="el-icon-delete"
           :size="size"
           @click="dialogVisible = true"
-          v-if="title !== '试炼白名单列表'"
+          v-if="title !== '试炼白名单列表' && title !== '广告设置'"
         >
           {{ props.delText }}
+        </el-button>
+        <el-button
+          type="primary"
+          icon="el-icon-plus"
+          :size="size"
+          @click="
+            () => {
+              addAd = true
+              adDialogTitle = '增加广告位'
+            }
+          "
+          v-if="title === '广告设置'"
+        >
+          {{ '添加' }}
         </el-button>
       </template>
       <slot name="content"></slot>
@@ -292,13 +409,13 @@ const rowDel = async (form) => {
         }}</el-tag>
       </template>
       <template #alipayValid="{ row }">
-        <el-tag :type="row.alipayValid ? 'success' : 'danger'">{{
-          ['否', '是'][row.state]
-        }}</el-tag>
+        <el-tag :type="row.alipayValid ? 'success' : 'danger'"
+          >{{ ['否', '是'][row.alipayValid] }}{{ row.state }}</el-tag
+        >
       </template>
       <template #newbie_task="{ row }">
         <el-tag :type="row.newbie_task ? 'success' : 'danger'">{{
-          ['否', '是'][row.state]
+          ['否', '是'][row.newbie_task]
         }}</el-tag>
       </template>
       <template #lastLoginTime="{ row }">{{
@@ -337,6 +454,30 @@ const rowDel = async (form) => {
               text
               type="primary"
               :size="size"
+              v-if="!row.alipayValid"
+              @click="handleReal(row.id)"
+              >一键实名</el-button
+            >
+            <el-button
+              text
+              type="primary"
+              :size="size"
+              v-if="!row.is_sms"
+              @click="handleUserCancelSMS(row.id, true)"
+              >取消短信限制</el-button
+            >
+            <el-button
+              text
+              type="primary"
+              :size="size"
+              v-if="row.is_sms"
+              @click="handleUserCancelSMS(row.id, false)"
+              >还原短信限制</el-button
+            >
+            <el-button
+              text
+              type="primary"
+              :size="size"
               @click="(showDetail = true) && (dTitle = '元宝统计') && getUserStatistic(row.userId)"
               >元宝统计</el-button
             >
@@ -364,6 +505,16 @@ const rowDel = async (form) => {
         <div class="action" v-show="title === '试炼白名单管理'">
           <el-button text type="danger" :size="size" @click="delAction">删除</el-button></div
         >
+        <div class="action" style="display: inline-block">
+          <el-button
+            type="primary"
+            text
+            v-show="title === '广告设置'"
+            @click="handleAdEdit(row)"
+            :icon="Edit"
+            >编辑</el-button
+          >
+        </div>
       </template>
     </avue-crud>
     <el-dialog
@@ -411,6 +562,65 @@ const rowDel = async (form) => {
         <div class="dialog-footer">
           <el-button @click="propModal = false">取消</el-button>
           <el-button type="primary" @click="showConfirm = true"> 确认 </el-button>
+        </div>
+      </template>
+    </el-dialog>
+    <el-dialog
+      v-model="addAd"
+      :title="adDialogTitle"
+      width="500"
+      @close="
+        () => {
+          addAd = false
+          adFormEl.resetFields()
+        }
+      "
+    >
+      <avue-form
+        ref="adFormEl"
+        :option="adForm.addAdForm"
+        v-model="adForms"
+        @submit="addAdConfirm"
+        @reset-form="resetAdForm"
+      >
+        <template #channel>
+          <div style="display: flex; align-items: center; flex-direction: column">
+            <el-select v-model="adForms.channel" style="display: inline-block">
+              <el-option
+                v-for="(item, index) in adConfig.getAdChannel"
+                :label="item.title"
+                :value="item.type"
+                :key="index"
+              />
+            </el-select>
+            <div v-if="adForms.channel" style="display: flex; align-items: center">
+              <div style="color: red">{{
+                adConfig.getAdChannel.filter((item) => item.type === adForms.channel)[0].href
+              }}</div>
+              <el-icon style="margin-left: 20px; cursor: pointer"
+                ><CopyDocument
+                  :size="30"
+                  @click="
+                    copyToClipboard(
+                      adConfig.getAdChannel.filter((item) => item.type === adForms.channel)[0].href
+                    )
+                  "
+              /></el-icon>
+            </div>
+          </div>
+        </template>
+      </avue-form>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button
+            @click="
+              () => {
+                addAd = false
+                adFormEl.resetFields()
+              }
+            "
+            >关闭</el-button
+          >
         </div>
       </template>
     </el-dialog>

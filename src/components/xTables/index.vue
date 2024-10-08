@@ -24,11 +24,12 @@ const props = defineProps({
     type: Object
   },
   onLoadFun: {
+    // 加载数据API
     type: Function,
     default: () => 0
   },
   isFirst: {
-    // 首次是否获取数据
+    // 首次进入是否获取数据
     type: Boolean,
     default: false
   },
@@ -37,20 +38,19 @@ const props = defineProps({
     type: Function
   },
   delText: {
+    // 删除操作显示的标题
     type: String,
     default: '删除'
   },
   delAction: {
+    // 删除操作
     type: Function,
     default: () => 0
   }
 })
-const addWhiteModal = ref(false)
-const firstFlag = ref(false)
-firstFlag.value = props.isFirst
-const form = reactive({
-  param: {}
-})
+
+const firstFlag = ref(props.isFirst)
+const form = reactive({ param: {} })
 const data = reactive<dataType>({
   list: [],
   page: {
@@ -60,16 +60,17 @@ const data = reactive<dataType>({
   }
 })
 const getData = async (param, done?) => {
-  const _res = await props.onLoadFun({
+  const {
+    data: { list, pageSize, currentPage, total }
+  } = await props.onLoadFun({
     ...param,
     page: data.page.currentPage,
     pageSize: data.page.pageSize
   })
-  const res = _res.data
-  data.list = res.list
-  data.page.pageSize = res.pageSize
-  data.page.currentPage = res.currentPage
-  data.page.total = res.total
+  data.list = list
+  data.page.pageSize = pageSize
+  data.page.currentPage = currentPage
+  data.page.total = total
   done && done()
 }
 
