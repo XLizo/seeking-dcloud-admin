@@ -293,6 +293,14 @@ export const asyncRouterMap: AppRouteRecordRaw[] = [
         }
       },
       {
+        path: 'pool',
+        name: 'Pool',
+        component: () => import('@/views/setting/pool/index.vue'),
+        meta: {
+          title: '奖金池配置'
+        }
+      },
+      {
         path: 'land',
         name: 'LandSetting',
         component: () => import('@/views/setting/land/index.vue'),

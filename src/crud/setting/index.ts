@@ -1,4 +1,5 @@
 import { useAdConfig } from '@/store/modules/adConfig'
+import setting from '@/api/setting'
 
 const adConfig = useAdConfig()
 console.log(adConfig.getAdChannel)
@@ -126,6 +127,12 @@ const treeLevel: CrudType = {
       rules: [{ required: true, message: '请输入升级所得元宝', trigger: 'blur' }]
     },
     {
+      label: '升级所需晶石',
+      prop: 'up_spar_sum',
+      cell: true,
+      rules: [{ required: true, message: '请输入升级所需晶石', trigger: 'blur' }]
+    },
+    {
       label: '砍树所得晶石',
       prop: 'spar_sum',
       cell: true,
@@ -139,9 +146,57 @@ const treeLevel: CrudType = {
     }
   ]
 }
+// 奖金池列表
+
+const pool = async () => {
+  const res = await setting.poolItem()
+
+  return {
+    labelWidth: 150,
+    addBtn: false,
+    addRowBtn: true,
+    cellBtn: true,
+    menuWidth: 250,
+    // delBtn: false,
+    column: [
+      {
+        label: '道具名称',
+        prop: 'prop_name',
+        type: 'select',
+        cell: true,
+        props: {
+          label: 'name',
+          value: 'id'
+        },
+        dicData: res.data.map((item) => ({
+          name: item.name,
+          id: item.id + ':' + item.name
+        })),
+        rules: [{ required: true, message: '请选择道具', trigger: 'blur' }]
+      },
+      // {
+      //   label: '道具code',
+      //   prop: 'prop_id',
+      //   cell: true,
+      //   rules: [{ required: true, message: '请输入道具code', trigger: 'blur' }]
+      // },
+      {
+        label: '权重数量',
+        prop: 'cut_num',
+        cell: true,
+        rules: [{ required: true, message: '请输入权重数量', trigger: 'blur' }]
+      },
+      {
+        label: '创建时间',
+        prop: 'createdAt'
+      }
+    ]
+  }
+}
 const settingCrud = {
   ad,
   sms,
-  treeLevel
+  treeLevel,
+  pool
 }
 export default settingCrud

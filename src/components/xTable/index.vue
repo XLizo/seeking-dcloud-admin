@@ -48,6 +48,10 @@ const props = defineProps({
   delAction: {
     type: Function,
     default: () => 0
+  },
+  page: {
+    type: Boolean,
+    default: true
   }
 })
 const addWhiteModal = ref(false)
@@ -75,6 +79,9 @@ const getData = async (param, done?) => {
   data.page.pageSize = res.pageSize
   data.page.currentPage = res.currentPage
   data.page.total = res.total
+  if (props.title === '仙树等级配置') {
+    data.page.total = 0
+  }
   done && done()
 }
 
@@ -101,8 +108,8 @@ const userStatistic = reactive({
   propNum: '',
   list: []
 })
-const saveAction = (form, loading, done) => {
-  console.log('-------')
+const saveAction = async (form, loading, done) => {
+  console.log('-------', props.title)
   console.log(form)
   if (props.title === '仙树配置') {
     setting.saveTreeLevel({ id: form.id, ...form }).then((res) => {
@@ -115,6 +122,21 @@ const saveAction = (form, loading, done) => {
       }
       done()
     })
+  } else if (props.title === '奖金池配置') {
+    let _form
+    _form = {
+      ...form,
+      prop_id: form.prop_name.split(':')[0],
+      prop_name: form.prop_name.split(':')[1]
+    }
+    const res = await setting.addPool(_form)
+    if (res.code === 0) {
+      ElMessage.success('添加成功')
+      await getData()
+    } else {
+      console.error(res.msg)
+    }
+    done()
   } else {
     whiteAdd({ userId: form.userId, battleLevel: form.BattleLevel }).then((res) => {
       loading()
@@ -137,7 +159,7 @@ const getUserStatistic = async (userId) => {
 }
 const handleDel = async () => {
   console.log('这个')
-  if (elText.value === '封禁' || props.title === '广告设置') {
+  if (elText.value === '封禁' || props.title === '广告设置' || props.title === '奖金池配置') {
     const res = await props.delAction({ userIds: selectform.userId })
     if (res.code === 0) {
       ElMessage.success('成功')
@@ -281,7 +303,7 @@ const addWhite = async () => {
 
 const rowDel = async (form) => {
   console.log(form)
-  if (props.title === '广告设置') {
+  if (props.title === '广告设置' || props.title === '奖金池配置') {
     ElMessageBox.confirm('确认要删除该数据吗?', '删除提示', {
       type: 'warning'
     }).then(() => {
@@ -322,6 +344,7 @@ const adFormEl = ref()
 // 广告位弹框名称
 const adDialogTitle = ref('')
 // 添加广告位
+// 添加奖金池配置
 const addAdConfirm = async (form, done) => {
   const res = await addAdType(form)
   if (res.code === 0) {
@@ -335,27 +358,51 @@ const addAdConfirm = async (form, done) => {
   }
   done()
 }
-// 修改仙树
+// 修改仙树 - 修改奖金池
 const editTree = async (form, done, loading) => {
-  const _form = {}
-  _form.id = form.id
-  _form.bonus_odds = form.bonus_odds
-  _form.spar_sum = form.spar_sum
-  _form.yb_sum = form.yb_sum
-  loading()
-  const res = await setting.saveTreeLevel(_form)
-  if (res.code === 0) {
-    ElMessage.success('修改成功')
-    adFormEl.value.resetFields()
-    delete adForms.value.id
-    addAd.value = false
-    done()
-    setAliShow.value = false
+  if (props.title === '奖金池配置') {
+    loading()
+    let _form
+    _form = {
+      ...form,
+      prop_id: form.prop_name.split(':')[0],
+      prop_name: form.prop_name.split(':')[1]
+    }
+    const res = await setting.editPool(_form)
+    if (res.code === 0) {
+      ElMessage.success('修改成功')
+      adFormEl.value.resetFields()
+      delete adForms.value.id
+      addAd.value = false
+      done()
+      setAliShow.value = false
+    } else {
+      await getData()
+      console.error(res.msg)
+      done()
+    }
   } else {
-    await getData()
-    console.error(res.msg)
+    const _form = {}
+    _form.id = form.id
+    _form.bonus_odds = form.bonus_odds
+    _form.spar_sum = form.spar_sum
+    _form.yb_sum = form.yb_sum
+    _form.up_spar_sum = form.up_spar_sum
+    loading()
+    const res = await setting.saveTreeLevel(_form)
+    if (res.code === 0) {
+      ElMessage.success('修改成功')
+      adFormEl.value.resetFields()
+      delete adForms.value.id
+      addAd.value = false
+      done()
+      setAliShow.value = false
+    } else {
+      await getData()
+      console.error(res.msg)
+    }
+    done()
   }
-  done()
 }
 // 详情
 const handleAdEdit = (row) => {
@@ -382,6 +429,7 @@ const handleAdEdit = (row) => {
       @search-change="getData"
       @selection-change="selectionChange"
       @row-del="rowDel"
+      :pagination="page"
       ref="crud"
     >
       <template #avatar="{ row }">
@@ -394,7 +442,7 @@ const handleAdEdit = (row) => {
           icon="el-icon-delete"
           :size="size"
           @click="dialogVisible = true"
-          v-if="title !== '试炼白名单列表' && title !== '广告设置'"
+          v-if="title !== '试炼白名单列表' && title !== '广告设置' && title !== '奖金池配置'"
         >
           {{ props.delText }}
         </el-button>

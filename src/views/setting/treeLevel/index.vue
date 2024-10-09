@@ -9,6 +9,7 @@ import setting from '@/api/setting'
     :title="'仙树等级配置'"
     :crud-from="settingCrud.treeLevel"
     :is-first="true"
+    :page="false"
     :on-load-fun="setting.getTreeLevelList"
   />
 </template>

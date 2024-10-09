@@ -59,8 +59,37 @@ const getTreeLevelList = (data) => {
 const saveTreeLevel = (data) => {
   return request.post({ url: '/admin/tree/update', data })
 }
-
+// 奖金池列表
+const poolList = (data: { page: number; limit: number }) => {
+  return request.post({ url: '/admin/pool', data })
+}
+// 添加奖金池配置
+const addPool = (data) => {
+  return request.post({ url: '/admin/pool/add', data })
+}
+// 奖金池配置详情
+const poolDetail = (data: { id: number }) => {
+  return request.post({ url: '/admin/pool/detail', data })
+}
+// 修改奖金池配置
+const editPool = (data) => {
+  return request.post({ url: '/admin/pool/update', data })
+}
+// 删除奖金池配置
+const delPool = (data: { id: number }) => {
+  return request.post({ url: '/admin/pool/destroy', data })
+}
+// 奖金池道具配置
+const poolItem = (data: { id: number }) => {
+  return request.post({ url: '/admin/pool/getPropType', data })
+}
 const setting = {
+  poolList,
+  addPool,
+  poolDetail,
+  editPool,
+  delPool,
+  poolItem,
   getTreeLevelList,
   saveTreeLevel,
   setSms,
