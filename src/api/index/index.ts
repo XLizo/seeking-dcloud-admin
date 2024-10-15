@@ -11,3 +11,7 @@ export const getNotice = (data: ReqCommonListType) => {
 export const addNotice = (data: ReqAddNoticeType) => {
   return request.post({ url: '/admin/notice/add', data })
 }
+// 首页信息
+export const getIndexInfo = (data: ReqCommonListType) => {
+  return request.post({ url: '/admin/home/newIndex', data })
+}

@@ -95,42 +95,6 @@ export const asyncRouterMap: AppRouteRecordRaw[] = [
     ]
   },
   {
-    path: '/log',
-    component: Layout,
-    redirect: '/log/fund',
-    name: 'Log',
-    meta: {
-      title: '日志',
-      icon: 'svg-icon:log'
-    },
-    children: [
-      {
-        path: 'fund',
-        name: 'FundLog',
-        component: () => import('@/views/log/fund/index.vue'),
-        meta: {
-          title: '物资日志'
-        }
-      },
-      {
-        path: 'requestLog',
-        name: 'RequestLog',
-        component: () => import('@/views/log/requestLog/index.vue'),
-        meta: {
-          title: '请求日志'
-        }
-      },
-      {
-        path: 'actionLog',
-        name: 'ActionLog',
-        component: () => import('@/views/log/actionLog/index.vue'),
-        meta: {
-          title: '活动日志'
-        }
-      }
-    ]
-  },
-  {
     path: '/user',
     component: Layout,
     redirect: '/user/upRelation',
@@ -251,13 +215,65 @@ export const asyncRouterMap: AppRouteRecordRaw[] = [
     ]
   },
   {
+    path: '/game',
+    component: Layout,
+    redirect: '/game/online',
+    name: 'game',
+    meta: {
+      title: '游戏相关',
+      icon: 'svg-icon:game'
+    },
+    children: [
+      {
+        path: 'online',
+        name: 'Online',
+        component: () => import('@/views/game/online/index.vue'),
+        meta: {
+          title: '在线礼包'
+        }
+      },
+      {
+        path: 'treeLevel',
+        name: 'TreeLevel',
+        component: () => import('@/views/game/treeLevel/index.vue'),
+        meta: {
+          title: '仙树等级配置'
+        }
+      },
+      {
+        path: 'pool',
+        name: 'Pool',
+        component: () => import('@/views/game/pool/index.vue'),
+        meta: {
+          title: '奖金池配置'
+        }
+      },
+      {
+        path: 'land',
+        name: 'LandSetting',
+        component: () => import('@/views/game/land/index.vue'),
+        meta: {
+          title: '福地设置'
+        }
+      },
+      {
+        path: 'sign',
+        name: 'SignSetting',
+        component: () => import('@/views/game/sign/index.vue'),
+        meta: {
+          title: '签到设置'
+        }
+      }
+    ]
+  },
+  {
     path: '/setting',
     component: Layout,
-    redirect: '/setting/land',
+    redirect: '/setting/ad',
     name: 'setting',
     meta: {
       title: '应用相关',
-      icon: 'svg-icon:log'
+      icon: 'svg-icon:config'
     },
     children: [
       {
@@ -285,46 +301,6 @@ export const asyncRouterMap: AppRouteRecordRaw[] = [
         }
       },
       {
-        path: 'treeLevel',
-        name: 'TreeLevel',
-        component: () => import('@/views/setting/treeLevel/index.vue'),
-        meta: {
-          title: '仙树等级配置'
-        }
-      },
-      {
-        path: 'pool',
-        name: 'Pool',
-        component: () => import('@/views/setting/pool/index.vue'),
-        meta: {
-          title: '奖金池配置'
-        }
-      },
-      {
-        path: 'land',
-        name: 'LandSetting',
-        component: () => import('@/views/setting/land/index.vue'),
-        meta: {
-          title: '福地设置'
-        }
-      },
-      {
-        path: 'sign',
-        name: 'SignSetting',
-        component: () => import('@/views/setting/sign/index.vue'),
-        meta: {
-          title: '签到设置'
-        }
-      },
-      {
-        path: 'tree',
-        name: 'CutTreeSetting',
-        component: () => import('@/views/setting/tree/index.vue'),
-        meta: {
-          title: '砍树设置'
-        }
-      },
-      {
         path: 'config',
         name: 'SettingConfig',
         component: () => import('@/views/setting/config/index.vue'),
@@ -346,6 +322,42 @@ export const asyncRouterMap: AppRouteRecordRaw[] = [
         component: () => import('@/views/setting/smsConfig/index.vue'),
         meta: {
           title: '短信配置'
+        }
+      }
+    ]
+  },
+  {
+    path: '/log',
+    component: Layout,
+    redirect: '/log/fund',
+    name: 'Log',
+    meta: {
+      title: '日志',
+      icon: 'svg-icon:log'
+    },
+    children: [
+      {
+        path: 'fund',
+        name: 'FundLog',
+        component: () => import('@/views/log/fund/index.vue'),
+        meta: {
+          title: '物资日志'
+        }
+      },
+      {
+        path: 'requestLog',
+        name: 'RequestLog',
+        component: () => import('@/views/log/requestLog/index.vue'),
+        meta: {
+          title: '请求日志'
+        }
+      },
+      {
+        path: 'actionLog',
+        name: 'ActionLog',
+        component: () => import('@/views/log/actionLog/index.vue'),
+        meta: {
+          title: '活动日志'
         }
       }
     ]

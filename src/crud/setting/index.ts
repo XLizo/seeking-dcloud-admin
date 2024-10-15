@@ -153,8 +153,8 @@ const pool = async () => {
 
   return {
     labelWidth: 150,
-    addBtn: false,
-    addRowBtn: true,
+    addBtn: true,
+    // addRowBtn: true,
     cellBtn: true,
     menuWidth: 250,
     // delBtn: false,
@@ -181,14 +181,16 @@ const pool = async () => {
       //   rules: [{ required: true, message: '请输入道具code', trigger: 'blur' }]
       // },
       {
+        label: '道具奖励数量',
+        prop: 'get_num',
+        cell: true,
+        rules: [{ required: true, message: '请输入道具数量', trigger: 'blur' }]
+      },
+      {
         label: '权重数量',
         prop: 'cut_num',
         cell: true,
         rules: [{ required: true, message: '请输入权重数量', trigger: 'blur' }]
-      },
-      {
-        label: '创建时间',
-        prop: 'createdAt'
       }
     ]
   }

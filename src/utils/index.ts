@@ -137,3 +137,23 @@ export function objToFormData(obj: Recordable) {
   })
   return formData
 }
+// 格式化金额
+export function formatCurrency(amount) {
+  // 确保输入是一个数字
+  if (isNaN(amount)) {
+    return '0.00'
+  }
+
+  // 将数字转换为字符串并保留两位小数
+  const amountStr = amount.toFixed(2)
+
+  // 分离整数部分和小数部分
+  // eslint-disable-next-line prefer-const
+  let [integerPart, decimalPart] = amountStr.split('.')
+
+  // 使用正则表达式来添加逗号分隔符
+  integerPart = integerPart.replace(/\B(?=(\d{2})+(?!\d))/g, ',')
+
+  // 重新组合整数部分和小数部分
+  return `${integerPart}.${decimalPart}`
+}

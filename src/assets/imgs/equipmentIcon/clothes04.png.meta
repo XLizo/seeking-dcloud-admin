@@ -1,0 +1,38 @@
+{
+  "ver": "2.3.7",
+  "uuid": "b8492a0e-09a7-4db9-9cac-4a5710038b0e",
+  "importer": "texture",
+  "type": "sprite",
+  "wrapMode": "clamp",
+  "filterMode": "bilinear",
+  "premultiplyAlpha": false,
+  "genMipmaps": false,
+  "packable": true,
+  "width": 120,
+  "height": 120,
+  "platformSettings": {},
+  "subMetas": {
+    "clothes04": {
+      "ver": "1.0.6",
+      "uuid": "42cf7b8f-d28e-41a0-910c-4cfd5f729747",
+      "importer": "sprite-frame",
+      "rawTextureUuid": "b8492a0e-09a7-4db9-9cac-4a5710038b0e",
+      "trimType": "auto",
+      "trimThreshold": 1,
+      "rotated": false,
+      "offsetX": 0,
+      "offsetY": 1.5,
+      "trimX": 15,
+      "trimY": 18,
+      "width": 90,
+      "height": 81,
+      "rawWidth": 120,
+      "rawHeight": 120,
+      "borderTop": 0,
+      "borderBottom": 0,
+      "borderLeft": 0,
+      "borderRight": 0,
+      "subMetas": {}
+    }
+  }
+}

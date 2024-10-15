@@ -1,28 +1,12 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { onMounted, ref, watch } from 'vue'
 import * as echarts from 'echarts'
-
-const option = {
-  tooltip: {
-    trigger: 'axis',
-    axisPointer: {
-      type: 'cross'
-    }
-  },
-  xAxis: {
-    type: 'category',
-    data: ['0级', '1级', '2级', '3级', '4级', '5级', '6级', '7级', '8级', '9级', '10级', '11级']
-  },
-  yAxis: {
-    type: 'value'
-  },
-  series: [
-    {
-      data: [5000, 4650, 6650, 4650, 3650, 4950, 5000, 4950, 3500, 2000, 3566, 4514],
-      type: 'line'
-    }
-  ]
-}
+// eslint-disable-next-line vue/require-prop-types
+const { option } = defineProps(['option'])
+watch(option, () => {
+  const myChart = echarts.init(chart.value)
+  myChart.setOption(option)
+})
 const chart = ref()
 onMounted(() => {
   const myChart = echarts.init(chart.value)

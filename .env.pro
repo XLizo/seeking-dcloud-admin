@@ -9,6 +9,7 @@ VITE_API_BASE_PATH=https://kxuyooapi.gmdns.cc/
 # 打包路径
 VITE_BASE_PATH=/admin
 
+
 # 是否删除debugger
 VITE_DROP_DEBUGGER=true
 
@@ -22,7 +23,7 @@ VITE_SOURCEMAP=false
 VITE_OUT_DIR=dist-pro
 
 # 标题
-VITE_APP_TITLE=ElementAdmin
+VITE_APP_TITLE=玩个锤子后台
 
 # 是否包分析
 VITE_USE_BUNDLE_ANALYZER=true

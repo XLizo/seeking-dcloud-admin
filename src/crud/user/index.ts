@@ -598,7 +598,7 @@ const userStatisticsLog: CrudType = {
 }
 // 用户列表
 const userList = {
-  menu: true,
+  menu: false,
   header: false,
   delBtn: false,
   editBtn: false,

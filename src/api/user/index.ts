@@ -95,3 +95,7 @@ export const userReal = (data) => {
 export const userCancelSMS = (data) => {
   return request.post({ url: '/admin/user/cancelSms', data })
 }
+// 获取直推间推
+export const userDirect = (data) => {
+  return request.post({ url: '/admin/user/getRelation', data })
+}

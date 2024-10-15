@@ -1,71 +1,60 @@
 <script setup lang="ts">
 import { ContentWrap } from '@/components/ContentWrap'
-import { bigData } from '@/api/index'
-import { reactive, ref } from 'vue'
+import { bigData, getIndexInfo } from '@/api/index'
+import { onMounted, reactive, ref, toRaw, watch } from 'vue'
 import IndexSCard from '@/views/index/index/components/indexSCard.vue'
 import IndexSCard3 from '@/views/index/index/components/indexSCard3.vue'
 import IndexSCard2 from '@/views/index/index/components/indexSCard2.vue'
 import IndexChart4 from '@/views/index/index/components/indexChart4.vue'
 import IndexChart6 from '@/views/index/index/components/index-chart6.vue'
+import { formatCurrency } from '../../../utils'
+import router from '@/router'
+import { indexConfig } from '@/data/indexConfig'
 
 defineOptions({
   name: 'IndexData'
 })
-const getData = () => {
-  bigData().then((res) => {
-    data.userCount = res.data.userCount
-    data.userCountValid = res.data.userCountValid
-    data.userRatSum = res.data.userRatSum
-    data.propSum = res.data.propSum
-    data.condition = res.data.condition
-    data.callbackCount = res.data.callbackCount
-  })
-}
-const propConfig = [
-  '灵纹石总数量',
-  '玄冰铁总数量',
-  '五灵石总数量',
-  '龙鳞玉总数量',
-  '紫灵晶总数量',
-  '赤炎晶总数量',
-  '金叶总数量',
-  '金莲总数量',
-  '灵册总数量'
-]
-const data: BigDataRes = reactive({
+const data = reactive({
   userCount: '',
+  Jackpot: '',
   userCountValid: '',
   userRatSum: '',
   callbackCount: '',
-  propSum: {},
+  propSum: [],
+  ingoPercent: undefined,
+  propYD: [],
+  login: [],
+  // 用户等级
+  level: [],
   // 注册
+  register: {},
   info1: {
     data1: {
       label: '今日注册',
-      value: '111111'
+      value: null
     },
     data2: {
       label: '昨日注册',
-      value: '111111'
+      value: null
     },
     data3: {
       label: '总共注册',
-      value: '111111'
+      value: null
     }
   },
   // 实名
   info2: {
     data1: {
       label: '今日实名',
-      value: '111111'
+      value: null
     },
     data2: {
       label: '昨日实名',
-      value: '111111'
+      value: null
     },
     data3: {
       label: '总实名',
-      value: '111111'
+      value: null
     }
   },
   // 作弊
@@ -101,101 +90,267 @@ const data: BigDataRes = reactive({
     },
     percent: -30,
     type: 1
-  }
+  },
+  // 广告
+  ad: [],
+  // 团队
+  relation: {}
 })
-const activeName = ref('second')
-const handleToggle = () => {}
-// getData()
-const tableData = [
-  {
-    date: '2016-05-03',
-    name: 'Tom',
-    address: 'No. 189, Grove St, Los Angeles'
-  },
-  {
-    date: '2016-05-02',
-    name: 'Tom',
-    address: 'No. 189, Grove St, Los Angeles'
-  },
-  {
-    date: '2016-05-04',
-    name: 'Tom',
-    address: 'No. 189, Grove St, Los Angeles'
-  },
-  {
-    date: '2016-05-01',
-    name: 'Tom',
-    address: 'No. 189, Grove St, Los Angeles'
-  }
+const filterPropSum = ref(Array(9))
+const filterPropYD = ref(Array(9))
+// 用户详情
+const getDetail = (id) => {
+  console.log(id)
+  router.push({ name: 'UserList', query: { id: id } })
+}
+const mapProp = [
+  '105040',
+  '100047',
+  '100055',
+  '105022',
+  '105016',
+  '105029',
+  '100007',
+  '100049',
+  '100016'
 ]
+// 道具
+const option1 = ref({
+  ...indexConfig.propsOption
+})
+// 用户等级
+const option2 = ref({
+  ...indexConfig.levelOption
+})
+// 广告表盘1
+const option3 = ref({
+  ...indexConfig.adOption1
+})
+// 广告表盘2
+const option4 = ref({
+  ...indexConfig.adOption2
+})
+// 广告表盘3
+const option5 = ref({
+  ...indexConfig.adoption3
+})
+// 注册 实名
+const option6 = ref({
+  ...indexConfig.registerReelOption
+})
+
+const option7 = ref({
+  grid: {
+    top: '10%', // 顶部留白百分比
+    left: '0%',
+    right: '7%',
+    bottom: '0%', // 底部留白百分比
+    height: '80%', // 绘图区高度百分比
+    containLabel: true
+  },
+  xAxis: {
+    show: false,
+    type: 'category',
+    boundaryGap: false,
+    data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+  },
+  yAxis: {
+    type: 'value',
+    show: false
+  },
+  series: [
+    {
+      data: [1, 10, 20, 11, 33, 22, 1, 11, 33, 22, 55, 11, 33, 22, 1],
+      lineStyle: {
+        color: '#80D79E' // 设置折线颜色为红色
+      },
+      type: 'line',
+      smooth: true,
+      symbol: 'none', // 隐藏折线上的坐标点,
+      areaStyle: {
+        color: '#F2FFF8'
+      }
+    }
+  ]
+})
+const getData = () => {
+  getIndexInfo().then((res) => {
+    data.Jackpot = res.data.Jackpot
+    data.info1.data1.value = res.data.user.today_user_register
+    data.info1.data2.value = res.data.user.yesterday_user_register
+    data.info1.data3.value = res.data.user.total_user_register
+    data.info2.data1.value = res.data.auth.today_auth
+    data.info2.data2.value = res.data.auth.yesterday_auth
+    data.info2.data3.value = res.data.auth.total_auth
+    data.info3.data1.value = res.data.cheat.total_cheat
+    data.info3.data2.value = res.data.cheat.today_user_cheat
+    data.info3.data3.value = res.data.cheat.yesterday_user_cheat
+    data.relation = res.data.Relation
+    data.ad = res.data.adverLog
+    data.info3.percent =
+      res.data.cheat.today_user_cheat === res.data.cheat.yesterday_user_cheat
+        ? 0
+        : ((res.data.cheat.today_user_cheat - res.data.cheat.yesterday_user_cheat) /
+            Number(res.data.cheat.yesterday_user_cheat)) *
+          100
+    data.propSum = res.data.prop
+    data.propYD = res.data.income
+    // 元宝比例
+    data.ingoPercent =
+      Number(data.propYD[0].yesterday_income) === 0
+        ? 0
+        : ((data.propYD[0].today_income - data.propYD[0].yesterday_income) /
+            Number(data.propYD[0].yesterday_income)) *
+          100
+    data.level = res.data.level
+    data.propSum.forEach((item, index) => {
+      if (mapProp.findIndex((_item) => _item === item.id) !== -1) {
+        filterPropSum.value[mapProp.findIndex((_item) => _item === item.id)] = item
+        filterPropYD.value[mapProp.findIndex((_item) => _item === item.id)] = [
+          data.propYD[index].today_income,
+          data.propYD[index].yesterday_income
+        ]
+      }
+    })
+    option1.value.yAxis.data = filterPropSum.value.map((item) => item.name)
+    option1.value.series[0].data = filterPropSum.value.map((item) => item.num)
+    option2.value.series[0].data = data.level.map((item) => item.user_count)
+    data.info4.data1.value = res.data.login.today_user_login
+    data.info4.data2.value = res.data.login.today_user_login
+    data.info4.data3.value = res.data.login.yesterday_user_login
+    option3.value.series[0].data[0].value = res.data.adverLog.yesterday_adverLog
+    option4.value.series[0].data[0].value = res.data.adverLog.total_adverLog
+    option5.value.series[0].data[0].value = res.data.adverLog.today_adverLog
+    data.register = res.data.user
+    console.log(option5.value.series[0].data.value)
+    data.info4.percent =
+      res.data.login.yesterday_user_login === 0
+        ? 0
+        : ((res.data.login.today_user_login - res.data.login.yesterday_user_login) /
+            res.data.login.yesterday_user_login) *
+          100
+    toggleData()
+    // 注册实名 七天数据
+    option6.value.series[0].data = res.data.user.user_data
+    option7.value.series[0].data = res.data.auth.user_data
+  })
+}
+const propConfig = [
+  '灵纹石总数量', // 105040
+  '玄冰铁总数量', // 100047
+  '五灵石总数量', // 100055
+  '龙鳞玉总数量', // 105022
+  '紫灵晶总数量', // 105016
+  '赤炎晶总数量', // 105029
+  '灵叶总数量', // 100007
+  '金莲总数量', // 100049
+  '灵册总数量' // 100016
+]
+const activeName = ref('second')
+const isDirect = ref(true)
+const handleToggle = () => {}
+const tableData = ref([])
+watch([activeName, isDirect], () => {
+  toggleData()
+})
+// 切换表格数据
+const toggleData = () => {
+  if (activeName.value === 'first') {
+    if (isDirect.value) {
+      tableData.value = data.relation.yesterdayRanking
+    } else {
+      tableData.value = data.relation.yesterdayRanking_jian
+    }
+  } else if (activeName.value === 'second') {
+    if (isDirect.value) {
+      tableData.value = data.relation.totalRanking
+    } else {
+      tableData.value = data.relation.totalRanking_jian
+    }
+  } else {
+    if (isDirect.value) {
+      tableData.value = data.relation.todayRanking
+    } else {
+      tableData.value = data.relation.todayRanking_jian
+    }
+  }
+}
+getData()
 </script>
 
 <template>
   <div class="container">
     <section class="section1" style="margin-right: 10px">
       <div style="display: flex">
-        <index-s-card :data="data.info1" style="margin-right: 11px" />
-        <index-s-card :data="data.info2" :type="'2'" />
+        <index-s-card :option="option6" :data="data.info1" style="margin-right: 11px" />
+        <index-s-card :option="option7" :data="data.info2" :type="'2'" />
       </div>
-      <index-s-card2 />
+      <index-s-card2 :option="option1" />
       <div class="chart3">
         <index-s-card3 :data="data.info3" style="margin-right: 11px" />
         <index-s-card3 :data="data.info4" />
       </div>
       <div class="card4">
         <img src="@/assets/imgs/card4_icon.png" style="width: 22px; height: 23px" />
-        <div style="font-size: 14px; color: #ffffff">全网神驹令数量</div>
-        <div class="ex-data">3,225,212,00</div>
+        <div style="font-size: 14px; color: #ffffff">全网神驹数量</div>
+        <div class="ex-data">{{ data.Jackpot }}</div>
       </div>
     </section>
     <section class="section2">
       <div class="s2-top-data">
         <div class="d-item">
           <div class="title">拉取失败数量</div>
-          <div class="num">545,245,300.00</div>
+          <div class="num">{{ data.ad.error_adver }}</div>
         </div>
         <div class="d-item">
           <div class="title">成功展示数量</div>
-          <div class="num">209,545,245,300.00</div>
+          <div class="num">{{ data.ad.success_adver }}</div>
         </div>
         <div class="d-item">
           <div class="title">回调成功数量/去重后</div>
-          <div class="num">209,545,245,300.00</div>
+          <div class="num">{{ data.ad.final_adver }}</div>
         </div>
       </div>
       <div class="chart4">
-        <index-chart4 :chart-size="'small'" class="c1" :type="'type1'" />
-        <index-chart4 :chart-size="'big'" class="c2" :type="'type2'" />
-        <index-chart4 :chart-size="'small'" class="c3" :type="'type3'" style="left: -21px" />
+        <index-chart4 :option="option3" :chart-size="'small'" class="c1" :type="'type1'" />
+        <index-chart4 :option="option4" :chart-size="'big'" class="c2" :type="'type2'" />
+        <index-chart4
+          :option="option5"
+          :chart-size="'small'"
+          class="c3"
+          :type="'type3'"
+          style="left: -21px"
+        />
       </div>
       <div class="data5">
         <div
           class="d5-item"
-          v-for="(item, index) in propConfig"
+          v-for="(item, index) in data.propSum.slice(0, 9)"
           :key="index"
           :class="`i${index + 1}`"
         >
           <div class="item-t">
             <div class="prop-icon"></div>
             <div class="prop-data">
-              <span>{{ item }}</span>
-              <div class="num">3000.00</div>
+              <span>{{ propConfig[index] }}</span>
+              <!--              <div class="num">{{ formatCurrency(Number(data.propSum[index])) }}</div>-->
+              <div class="num">{{ formatCurrency(Number(filterPropSum[index].num)) }}</div>
             </div>
           </div>
           <div class="item-b">
             <img class="sep" src="@/assets/imgs/sep-icon.png" style="width: 1px; height: 52px" />
             <div class="l">
               <div class="title">昨日数量</div>
-              <div class="data">2,000.00</div>
+              <div class="data">{{ formatCurrency(Number(filterPropYD[index][1])) }}</div>
             </div>
             <div class="r">
               <div class="title">今日数量</div>
-              <div class="data">2,000.00</div>
+              <div class="data">{{ formatCurrency(Number(filterPropYD[index][0])) }}</div>
             </div>
           </div>
         </div>
       </div>
-      <index-chart6 />
+      <index-chart6 :option="option2" />
     </section>
     <section class="section3">
       <div
@@ -211,27 +366,66 @@ const tableData = [
         <el-tabs v-model="activeName" class="demo-tabs" @tab-click="handleToggle">
           <el-tab-pane label="User" name="first" style="">
             <template #label>
-              <div :class="activeName === 'first' ? 'tab-active' : 'tab-inactive'">昨日</div>
+              <div
+                @click="toggleData('first')"
+                :class="activeName === 'first' ? 'tab-active' : 'tab-inactive'"
+                >昨日</div
+              >
+            </template>
+            <template #default>
+              <el-table :data="tableData" style="width: 100%">
+                <el-table-column prop="name" label="名字" align="center">
+                  <template #default="{ row }">
+                    <div class="get-detail" @click="getDetail(row.user_id)">{{ row.name }}</div>
+                  </template>
+                </el-table-column>
+                <el-table-column prop="count" label="人数" align="right" />
+              </el-table>
             </template>
           </el-tab-pane>
           <el-tab-pane label="Config" name="second">
             <template #label>
-              <div :class="activeName === 'second' ? 'tab-active' : 'tab-inactive'"> 总榜 </div>
+              <div
+                @click="toggleData('second')"
+                :class="activeName === 'second' ? 'tab-active' : 'tab-inactive'"
+              >
+                总榜
+              </div>
             </template>
             <template #default>
               <el-table :data="tableData" style="width: 100%">
-                <el-table-column prop="date" label="名字" align="center" />
-                <el-table-column prop="name" label="人数" align="right" />
+                <el-table-column prop="name" label="名字" align="center">
+                  <template #default="{ row }">
+                    <div class="get-detail" @click="getDetail(row.user_id)">{{ row.name }}</div>
+                  </template>
+                </el-table-column>
+                <el-table-column prop="count" label="人数" align="right" />
               </el-table>
             </template>
           </el-tab-pane>
           <el-tab-pane label="Role" name="third">
             <template #label>
-              <div :class="activeName === 'third' ? 'tab-active' : 'tab-inactive'">今日</div>
+              <div
+                @click="toggleData('third')"
+                :class="activeName === 'third' ? 'tab-active' : 'tab-inactive'"
+                >今日</div
+              >
+            </template>
+            <template #default>
+              <el-table :data="tableData" style="width: 100%">
+                <el-table-column prop="name" label="名字" align="center">
+                  <template #default="{ row }">
+                    <div class="get-detail" @click="getDetail(row.user_id)">{{ row.name }}</div>
+                  </template>
+                </el-table-column>
+                <el-table-column prop="count" label="人数" align="right" />
+              </el-table>
             </template>
           </el-tab-pane>
         </el-tabs>
-        <div class="sub-push">查看间推排行榜>></div>
+        <div class="sub-push" @click="isDirect = !isDirect" style="cursor: pointer"
+          >查看{{ isDirect ? '间' : '直' }}推排行榜>></div
+        >
       </div>
       <div class="ingot">
         <div class="top-info">
@@ -239,7 +433,9 @@ const tableData = [
             <span style="margin-right: 4px">元宝总数量</span>
             <img src="@/assets/imgs/ingo.png" alt="" style="width: 24px; height: 12px" />
           </div>
-          <div class="top-data">20,124,852</div>
+          <div class="top-data" v-for="(item, index) in data.propSum.slice(0, 1)" :key="index">{{
+            formatCurrency(Number(item.num))
+          }}</div>
         </div>
         <div class="bottom-info">
           <div class="bottom-title">
@@ -247,8 +443,26 @@ const tableData = [
             <img src="@/assets/imgs/up-blue-icon.png" alt="" style="width: 17px; height: 17px" />
           </div>
           <div class="bottom-data">
-            <img src="@/assets/imgs/up-green-icon.png" alt="" style="width: 19px; height: 11px" />
-            <span style="font-weight: bold; font-size: 24px; color: #67b580">10.2%</span>
+            <img
+              v-if="data.ingoPercent > 0"
+              src="@/assets/imgs/up-green-icon.png"
+              alt=""
+              style="width: 19px; height: 11px; position: relative; top: -2px; right: 4px"
+            />
+            <img
+              v-if="data.ingoPercent < 0"
+              src="@/assets/imgs/down-icon.png"
+              alt=""
+              style="width: 19px; height: 11px; position: relative; top: -2px; right: 4px"
+            />
+            <span
+              v-if="data.ingoPercent >= 0"
+              style="font-weight: bold; font-size: 24px; color: #67b580"
+              >{{ Math.abs(data.ingoPercent) }}%</span
+            >
+            <span v-else style="font-weight: bold; font-size: 24px; color: #d81e06"
+              >{{ Math.abs(data.ingoPercent) }}%</span
+            >
           </div>
         </div>
       </div>
@@ -294,6 +508,13 @@ const tableData = [
 </template>
 
 <style scoped lang="less">
+.get-detail {
+  cursor: pointer;
+  &:hover {
+    color: #536fc4;
+  }
+}
+
 .container {
   display: flex;
 }

@@ -4,20 +4,185 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2bd544e1-45b7-4ecd-8680-d705f9a6fb4b" name="Changes" comment="仙树等级配置">
-      <change afterPath="$PROJECT_DIR$/src/views/index/index/components/index-chart6.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/views/index/index/components/indexChart4.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/views/index/index/components/indexSCard.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/views/index/index/components/indexSCard2.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/views/index/index/components/indexSCard3.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/views/setting/pool/index.vue" afterDir="false" />
+    <list default="true" id="2bd544e1-45b7-4ecd-8680-d705f9a6fb4b" name="Changes" comment="去除多语言切换栏">
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/b1.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/b2.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/b3.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/b4.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/b5.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/b6.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/b7.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/down-icon.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/bracers01.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/bracers01.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/bracers02.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/bracers02.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/bracers03.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/bracers03.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/bracers04.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/bracers04.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/clothes01.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/clothes01.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/clothes02.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/clothes02.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/clothes03.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/clothes03.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/clothes04.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/clothes04.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/helmet01.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/helmet01.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/helmet02.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/helmet02.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/helmet03.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/helmet03.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/helmet04.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/helmet04.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/necklace01.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/necklace01.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/necklace02.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/necklace02.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/necklace03.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/necklace03.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/necklace04.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/necklace04.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/orbs01.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/orbs01.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/orbs02.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/orbs02.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/orbs03.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/orbs03.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/orbs04.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/orbs04.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/puppet01.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/puppet01.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/puppet02.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/puppet02.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/puppet03.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/puppet03.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/puppet04.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/puppet04.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/ritual01.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/ritual01.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/ritual02.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/ritual02.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/ritual03.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/ritual03.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/ritual04.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/ritual04.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/sash01.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/sash01.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/sash02.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/sash02.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/sash03.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/sash03.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/sash04.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/sash04.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/shoes01.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/shoes01.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/shoes02.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/shoes02.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/shoes03.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/shoes03.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/shoes04.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/shoes04.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/token01.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/token01.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/token02.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/token02.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/token03.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/token03.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/token04.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/token04.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/treasure01.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/treasure01.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/treasure02.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/treasure02.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/treasure03.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/treasure03.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/treasure04.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/treasure04.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/weapons01.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/weapons01.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/weapons02.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/weapons02.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/weapons03.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/weapons03.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/weapons04.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/equipmentIcon/weapons04.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/info1-bg.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/info3-bg1.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/info3-bg2.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/prop1.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/prop10.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/prop11.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/prop12.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/prop2.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/prop3.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/prop4.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/prop5.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/prop6.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/prop7.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/prop8.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/prop9.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/quality/quality1.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/quality/quality1.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/quality/quality2.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/quality/quality2.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/quality/quality3.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/quality/quality3.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/quality/quality4.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/quality/quality4.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/quality/quality5.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/quality/quality5.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/quality/quality6.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/quality/quality6.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/quality/quality999.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/quality/quality999.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/s2-i5.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/s2-i6.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/smsbg.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/imgs/spar.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/svgs/config.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/svgs/game.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/data/equip.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/data/indexConfig.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/views/game/online/index.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/views/user/userList/_index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.env.base" beforeDir="false" afterPath="$PROJECT_DIR$/.env.base" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.env.dev" beforeDir="false" afterPath="$PROJECT_DIR$/.env.dev" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.env.gitee" beforeDir="false" afterPath="$PROJECT_DIR$/.env.gitee" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.env.pro" beforeDir="false" afterPath="$PROJECT_DIR$/.env.pro" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.env.test" beforeDir="false" afterPath="$PROJECT_DIR$/.env.test" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/setting/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/setting/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/index/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/index/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/user/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/user/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/assets/imgs/avatar.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/src/assets/imgs/avatar.jpg" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/components/xTable/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/xTable/index.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/crud/setting/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/crud/setting/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/crud/user/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/crud/user/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/data/all.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/data/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/data/parse.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/locales/zh-CN.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/locales/zh-CN.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/router/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/router/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/store/modules/app.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/store/modules/app.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/utils/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/utils/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/Login/Login.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/Login/Login.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/Login/components/LoginForm.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/Login/components/LoginForm.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/index/index/components/index-chart6.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/index/index/components/index-chart6.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/index/index/components/indexChart4.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/index/index/components/indexChart4.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/index/index/components/indexSCard.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/index/index/components/indexSCard.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/index/index/components/indexSCard2.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/index/index/components/indexSCard2.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/index/index/components/indexSCard3.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/index/index/components/indexSCard3.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/views/index/index/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/index/index/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views/setting/treeLevel/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/setting/treeLevel/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/log/requestLog/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/log/requestLog/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/setting/land/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/game/land/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/setting/pool/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/game/pool/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/setting/sign/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/game/sign/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/setting/tree/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/game/tree/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/setting/treeLevel/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/game/treeLevel/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/views/user/userList/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/views/user/userList/index.vue" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -29,8 +194,8 @@
       <list>
         <option value="JavaScript File" />
         <option value="tsconfig.json" />
-        <option value="TypeScript File" />
         <option value="Vue Composition API Component" />
+        <option value="TypeScript File" />
       </list>
     </option>
   </component>
@@ -57,6 +222,9 @@
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
   </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 4
 }</component>
@@ -78,7 +246,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "git-widget-placeholder": "master",
     "ignore.virus.scanning.warn.message": "true",
-    "last_opened_file_path": "E:/project/seeking_Dcloud_admin/src/views/index/index",
+    "last_opened_file_path": "E:/project/seeking_Dcloud_admin/src/assets/imgs",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.standard": "true",
     "node.js.detected.package.stylelint": "true",
@@ -110,18 +278,18 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="E:\project\seeking_Dcloud_admin\src\assets\imgs" />
+      <recent name="E:\project\seeking_Dcloud_admin\src\data" />
+      <recent name="E:\project\seeking_Dcloud_admin\src\assets\svgs" />
       <recent name="E:\project\seeking_Dcloud_admin\src\views\index\index" />
       <recent name="E:\project\seeking_Dcloud_admin\src\views\setting\config" />
-      <recent name="E:\project\seeking_admin\src\components\xTables" />
-      <recent name="E:\coding\seeking_admin\src\views\user\userList" />
-      <recent name="E:\coding\seeking_admin\src\views\user\setAlipay" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="E:\project\seeking_Dcloud_admin\src\router" />
+      <recent name="E:\project\seeking_Dcloud_admin\src\views\game" />
       <recent name="E:\coding\seeking_admin\src\views\user" />
       <recent name="E:\coding\seeking_admin\src\views\log" />
       <recent name="E:\coding\seeking_admin\src\views\businessman\list" />
-      <recent name="E:\coding\xyj-admin\src\api\index" />
-      <recent name="E:\coding\xyj-admin\src\views\setting\land" />
     </key>
   </component>
   <component name="RunManager" selected="npm.build:pro">
@@ -245,7 +413,11 @@
       <workItem from="1727235203411" duration="12035000" />
       <workItem from="1727330090523" duration="51254000" />
       <workItem from="1727591525225" duration="7791000" />
-      <workItem from="1728349986498" duration="28448000" />
+      <workItem from="1728349986498" duration="67856000" />
+      <workItem from="1728618000136" duration="40684000" />
+      <workItem from="1728724999078" duration="6267000" />
+      <workItem from="1728874130927" duration="126000" />
+      <workItem from="1728874408558" duration="30040000" />
     </task>
     <task id="LOCAL-00001" summary="ops">
       <option name="closed" value="true" />
@@ -271,7 +443,31 @@
       <option name="project" value="LOCAL" />
       <updated>1728382724252</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="首页静态">
+      <option name="closed" value="true" />
+      <created>1728459027563</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1728459027563</updated>
+    </task>
+    <task id="LOCAL-00005" summary="顶部删除部分菜单">
+      <option name="closed" value="true" />
+      <created>1728727888116</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1728727888116</updated>
+    </task>
+    <task id="LOCAL-00006" summary="去除多语言切换栏">
+      <option name="closed" value="true" />
+      <created>1728727973637</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1728727973637</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -301,6 +497,9 @@
     <MESSAGE value="增加公告" />
     <MESSAGE value="短信, 广告配置" />
     <MESSAGE value="仙树等级配置" />
-    <option name="LAST_COMMIT_MESSAGE" value="仙树等级配置" />
+    <MESSAGE value="首页静态" />
+    <MESSAGE value="顶部删除部分菜单" />
+    <MESSAGE value="去除多语言切换栏" />
+    <option name="LAST_COMMIT_MESSAGE" value="去除多语言切换栏" />
   </component>
 </project>

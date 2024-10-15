@@ -1,46 +1,8 @@
 <script setup lang="ts">
 import * as echarts from 'echarts'
-import { onMounted, ref } from 'vue'
+import { onMounted, ref, watch } from 'vue'
 defineOptions({
   name: 'IndexSCard'
-})
-const option = {
-  grid: {
-    top: '10%', // 顶部留白百分比
-    left: '0%',
-    right: '7%',
-    bottom: '0%', // 底部留白百分比
-    height: '80%', // 绘图区高度百分比
-    containLabel: true
-  },
-  xAxis: {
-    show: false,
-    type: 'category',
-    boundaryGap: false,
-    data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-  },
-  yAxis: {
-    type: 'value',
-    show: false
-  },
-  series: [
-    {
-      data: [1, 10, 20, 11, 33, 22, 1, 11, 33, 22, 55, 11, 33, 22, 1],
-      lineStyle: {
-        color: '#77a4f1' // 设置折线颜色为红色
-      },
-      type: 'line',
-      smooth: true,
-      symbol: 'none', // 隐藏折线上的坐标点,
-      areaStyle: {
-        color: '#d9e4f8'
-      }
-    }
-  ]
-}
-onMounted(() => {
-  const myChart = echarts.init(chart.value)
-  option && myChart.setOption(option)
 })
 const props = defineProps({
   data: {
@@ -61,15 +23,20 @@ const props = defineProps({
       }
     }
   },
+  option: Object,
   type: {
     type: String
   }
 })
-if (props.type === '2') {
-  option.series[0].lineStyle.color = '#80D79E'
-  option.series[0].areaStyle.color = '#F2FFF8'
-}
 const chart = ref()
+onMounted(() => {
+  const myChart = echarts.init(chart.value)
+  props.option && myChart.setOption(props.option)
+})
+watch(props.option, () => {
+  const myChart = echarts.init(chart.value)
+  props.option && myChart.setOption(props.option)
+})
 </script>
 
 <template>

@@ -70,11 +70,6 @@ const themeChange = () => {
               <img src="@/assets/imgs/logo.png" alt="" class="w-48px h-48px mr-10px" />
               <span class="text-20px font-bold">{{ underlineToHump(appStore.getTitle) }}</span>
             </div>
-
-            <div class="flex justify-end items-center space-x-10px">
-              <ThemeSwitch @change="themeChange" />
-              <LocaleDropdown class="lt-xl:text-white dark:text-white" />
-            </div>
           </div>
           <Transition appear enter-active-class="animate__animated animate__bounceInRight">
             <div

@@ -32,16 +32,19 @@ const props = defineProps({
       <div class="title">{{ data.data1.label }}</div>
       <div class="top-data">
         <div>{{ data.data1.value }}</div>
-        <div class="ex-data">
+        <div class="ex-data" v-if="data.percent !== 0">
           <img
             class="arrow"
             style="width: 7px; height: 5px"
-            :src="`/src/assets/imgs/${data.percent ? 'green-arrow' : 'red-arrow'}.png`"
+            :src="`/src/assets/imgs/${data.percent > 0 ? 'green-arrow' : 'red-arrow'}.png`"
             alt=""
           />
-          <div class="percent" :class="data.percent ? 'up' : 'down'"
+          <div class="percent" :class="data.percent > 0 ? 'up' : 'down'"
             >{{ Math.abs(data.percent) }}%</div
           >
+        </div>
+        <div class="ex-data" v-else style="color: black">
+          <div class="percent">--</div>
         </div>
       </div>
     </div>
@@ -66,6 +69,7 @@ const props = defineProps({
   flex-direction: column;
   justify-content: space-evenly;
   box-sizing: border-box;
+  background-size: cover !important;
   &.type0 {
     background: url('@/assets/imgs/card3-1.png');
   }
@@ -73,7 +77,6 @@ const props = defineProps({
     background: url('@/assets/imgs/card3-2.png');
   }
   background-repeat: no-repeat;
-  background-size: 100%;
   .top-info {
     color: white;
     font-size: 14px;

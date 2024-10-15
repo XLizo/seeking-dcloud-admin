@@ -1,0 +1,38 @@
+{
+  "ver": "2.3.7",
+  "uuid": "b555a6cf-e7d8-4740-ac2a-fc7657075b2a",
+  "importer": "texture",
+  "type": "sprite",
+  "wrapMode": "clamp",
+  "filterMode": "bilinear",
+  "premultiplyAlpha": false,
+  "genMipmaps": false,
+  "packable": true,
+  "width": 120,
+  "height": 120,
+  "platformSettings": {},
+  "subMetas": {
+    "weapons03": {
+      "ver": "1.0.6",
+      "uuid": "f9626ac3-b3aa-455b-8b53-8f2806a58307",
+      "importer": "sprite-frame",
+      "rawTextureUuid": "b555a6cf-e7d8-4740-ac2a-fc7657075b2a",
+      "trimType": "auto",
+      "trimThreshold": 1,
+      "rotated": false,
+      "offsetX": -1,
+      "offsetY": 0.5,
+      "trimX": 14,
+      "trimY": 14,
+      "width": 90,
+      "height": 91,
+      "rawWidth": 120,
+      "rawHeight": 120,
+      "borderTop": 0,
+      "borderBottom": 0,
+      "borderLeft": 0,
+      "borderRight": 0,
+      "subMetas": {}
+    }
+  }
+}

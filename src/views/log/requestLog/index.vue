@@ -5,14 +5,17 @@ import { reactive, ref } from 'vue'
 import userCurd from '@/crud/user'
 import { fundConfig } from '@/api/log'
 import { deepParseJson } from 'deep-parse-json'
-import { cat } from '@/data/all.json'
-console.log(cat)
+import { useRoute } from 'vue-router'
 
 // import { ElSegmented } from 'element-plus'
 defineOptions({
   name: 'RequestLog'
 })
-
+const form = reactive({ userId: '' })
+const route = useRoute()
+if (route.query.userId) {
+  form.userId = route.query.userId
+}
 const data = reactive({
   list: [],
   page: {
@@ -31,10 +34,12 @@ fundConfig().then((res) => {
   }))
 })
 const first = ref(true)
-const form = reactive({ userId: '' })
 const handleSearch = (forms, done?) => {
   if (forms?.userId) {
     form.userId = forms.userId
+  }
+  if (form.userId) {
+    first.value = false
   }
   !first.value &&
     userLog({
