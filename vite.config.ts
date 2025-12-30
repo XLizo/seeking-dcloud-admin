@@ -137,14 +137,16 @@ export default ({ command, mode }: ConfigEnv): UserConfig => {
     },
     server: {
       port: 3005,
-      proxy: {
-        // 选项写法
-        '/api': {
-          target: 'http://127.0.0.1:8000',
-          changeOrigin: true,
-          rewrite: path => path.replace(/^\/api/, '')
-        }
-      },
+      proxy: env.VITE_USE_MOCK === 'true'
+        ? {} // Mock启用时不使用proxy
+        : {
+            // 选项写法
+            '/api': {
+              target: 'http://127.0.0.1:8000',
+              changeOrigin: true,
+              rewrite: path => path.replace(/^\/api/, '')
+            }
+          },
       hmr: {
         overlay: false
       },

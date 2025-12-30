@@ -25,4 +25,5 @@ interface ReSmsConfigType {
   access_key: string
   access_secret: string
   sign_name: string
+  template_code: string
 }

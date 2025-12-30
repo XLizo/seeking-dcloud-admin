@@ -6,8 +6,9 @@ import { ElMessage } from 'element-plus'
 import { REQUEST_TIMEOUT } from '@/constants'
 
 console.log(import.meta.env.MODE)
+// 根据浏览器地址决定请求路径
 export const PATH_URL =
-  import.meta.env.MODE == 'serve'
+  import.meta.env.MODE == 'pro'
     ? window.location.protocol + '//' + window.location.host
     : import.meta.env.VITE_API_BASE_PATH
 

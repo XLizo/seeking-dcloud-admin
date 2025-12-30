@@ -3,12 +3,12 @@ const LandEnterSetForm: FormType = {
     {
       label: '开始时间',
       prop: 'beginH',
-      type: 'number'
+      type: 'input'
     },
     {
       label: '结束时间',
       prop: 'endH',
-      type: 'number'
+      type: 'input'
     }
   ]
 }

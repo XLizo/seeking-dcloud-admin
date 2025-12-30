@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ContentWrap } from '@/components/ContentWrap'
 import { userActivity, userPropLog } from '@/api/user'
-import { reactive, ref } from 'vue'
+import { reactive, ref, watch } from 'vue'
 import userCurd from '@/crud/user'
 import { fundConfig } from '@/api/log'
 import userForm from '@/form/user'
@@ -22,29 +22,39 @@ let data = reactive({
 const scene = ref({})
 const propMap = ref({})
 const currentScene = ref('')
-fundConfig().then((res) => {
-  const condition = res.data.condition
-  scene.value = Object.entries(condition.scene).map((res) => ({
-    label: res[1],
-    value: res[0]
-  }))
-  propMap.value = condition.propName
-  currentScene.value = Object.keys(condition.scene)[0]
-})
-const form = ref()
+const getFundConfig = () => {
+  fundConfig().then((res) => {
+    const condition = res.data.condition
+    scene.value = Object.entries(condition.scene).map((res) => ({
+      label: res[1],
+      value: res[0]
+    }))
+    propMap.value = condition.propName
+    currentScene.value = Object.keys(condition.scene)[0]
+  })
+}
+getFundConfig()
+const form = ref({})
 const first = ref(true)
+const isSecond = ref(true)
 // 搜索
-const handleSearch = (form, done?) => {
+const handleSearch = (_form, done?) => {
+  form.value = _form
   !first.value &&
-    userActivity({ ...form, page: data.page.currentPage, pageSize: data.page.pageSize }).then(
+    !isSecond.value &&
+    userActivity({ ...form.value, page: data.page.currentPage, pageSize: data.page.pageSize }).then(
       (res) => {
-        done()
+        done && done()
         data.key = Object.assign({}, res.data)
         data.page.pageSize = data.key[currentScene.value]?.pageSize
         data.page.total = data.key[currentScene.value]?.total
         data.page.currentPage = data.key[currentScene.value]?.currentPage
       }
     )
+  done && done()
+  if (!first.value) {
+    isSecond.value = false
+  }
   first.value = false
 }
 // 对话框
@@ -59,6 +69,15 @@ const getPropLog = (id) => {
     userPropLogData.value = res.data.list
   })
 }
+watch(currentScene, async () => {
+  if (first.value) {
+    first.value = false
+    return
+  }
+  console.log('watch')
+  data.page.currentPage = 1
+  await handleSearch(form.value)
+})
 </script>
 
 <template>
@@ -88,7 +107,7 @@ const getPropLog = (id) => {
     <avue-crud
       :option="userCurd[currentScene]"
       @search-change="handleSearch"
-      @on-load="handleSearch(form)"
+      @on-load="handleSearch({ ...form, first })"
       :data="data.key[currentScene]?.list"
       v-model:page="data.page"
     >

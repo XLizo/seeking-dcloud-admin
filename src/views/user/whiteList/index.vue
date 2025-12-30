@@ -1,6 +1,6 @@
 <script setup>
 import XTable from '@/components/xTable/index.vue'
-import { userBan, userBanUser } from '@/api/user'
+import { userBan, userBanUser, whiteDelete } from '@/api/user'
 import { logCrud } from '@/crud/log'
 import userCurd from '../../../crud/user/index'
 import { whiteList, whiteAdd } from '@/api/user/index'

@@ -83,6 +83,14 @@ const delPool = (data: { id: number }) => {
 const poolItem = (data: { id: number }) => {
   return request.post({ url: '/admin/pool/getPropType', data })
 }
+// 在线礼包
+const giftList = (data) => {
+  return request.post({ url: '/admin/receive', data })
+}
+// 编辑礼包
+const editGift = (data) => {
+  return request.post({ url: '/admin/receive/update', data })
+}
 const setting = {
   poolList,
   addPool,
@@ -104,6 +112,8 @@ const setting = {
   setSMSConfig,
   getSMSConfig,
   getSMSType,
-  sms
+  sms,
+  giftList,
+  editGift
 }
 export default setting

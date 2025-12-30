@@ -69,10 +69,11 @@ export const useUserStore = defineStore('user', {
         type: 'warning'
       })
         .then(async () => {
-          const res = await loginOutApi().catch(() => {})
-          if (res) {
-            this.reset()
-          }
+          this.reset()
+          // const res = await loginOutApi().catch(() => {})
+          // if (res) {
+          //   this.reset()
+          // }
         })
         .catch(() => {})
     },

@@ -12,7 +12,7 @@ export const constantRouterMap: AppRouteRecordRaw[] = [
   {
     path: '/',
     component: Layout,
-    redirect: '/log',
+    redirect: '/index',
     name: 'Root',
     meta: {
       hidden: true
@@ -233,6 +233,14 @@ export const asyncRouterMap: AppRouteRecordRaw[] = [
         }
       },
       {
+        path: 'adDoubleConfig',
+        name: 'AdDoubleConfig',
+        component: () => import('@/views/game/adDoubleConfig/index.vue'),
+        meta: {
+          title: '广告翻倍奖励时间间隔'
+        }
+      },
+      {
         path: 'treeLevel',
         name: 'TreeLevel',
         component: () => import('@/views/game/treeLevel/index.vue'),
@@ -262,6 +270,34 @@ export const asyncRouterMap: AppRouteRecordRaw[] = [
         component: () => import('@/views/game/sign/index.vue'),
         meta: {
           title: '签到设置'
+        }
+      }
+    ]
+  },
+  {
+    path: '/withdraw',
+    component: Layout,
+    redirect: '/withdraw/config',
+    name: 'withdraw',
+    meta: {
+      title: '提现配置',
+      icon: 'svg-icon:withdraw'
+    },
+    children: [
+      {
+        path: 'config',
+        name: 'WithdrawConfig',
+        component: () => import('@/views/withdraw/config/index.vue'),
+        meta: {
+          title: '提现配置'
+        }
+      },
+      {
+        path: 'handlingFee',
+        name: 'HandlingFee',
+        component: () => import('@/views/withdraw/handlingFee/index.vue'),
+        meta: {
+          title: '手续费配置'
         }
       }
     ]
@@ -322,6 +358,34 @@ export const asyncRouterMap: AppRouteRecordRaw[] = [
         component: () => import('@/views/setting/smsConfig/index.vue'),
         meta: {
           title: '短信配置'
+        }
+      }
+    ]
+  },
+  {
+    path: '/notice',
+    component: Layout,
+    redirect: '/notice/list',
+    name: 'Notice',
+    meta: {
+      title: '站内信息',
+      icon: 'svg-icon:notice'
+    },
+    children: [
+      {
+        path: 'list',
+        name: 'ListNotice',
+        component: () => import('@/views/notice/list/index.vue'),
+        meta: {
+          title: '站内信息列表'
+        }
+      },
+      {
+        path: 'add',
+        name: 'AddNotice',
+        component: () => import('@/views/notice/add/index.vue'),
+        meta: {
+          title: '添加站内信息'
         }
       }
     ]

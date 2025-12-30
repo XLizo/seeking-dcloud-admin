@@ -2,21 +2,22 @@
 import { ContentWrap } from '@/components/ContentWrap'
 import LandForm from '@/form/setting/land'
 import setting from '@/api/setting'
-import { reactive } from 'vue'
+import { reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import appConfig from '@/api/common'
 defineOptions({
   name: 'LandSetting'
 })
-const form = reactive<LandEnterSetType>({
+const form = ref<LandEnterSetType>({
   beginH: '',
   endH: ''
 })
 // 初始化
 appConfig({ key: 'landEnterSet' }).then((res) => {
   const { data } = res
-  form.beginH = data.beginH
-  form.endH = data.endH
+  form.value.beginH = data.beginH
+  form.value.endH = data.endH
+  console.log(form.value)
 })
 
 const handleSubmit = (form, done) => {
@@ -24,8 +25,8 @@ const handleSubmit = (form, done) => {
     console.log(res)
     const { data } = res
     if (data.code !== 400) {
-      form.beginH = data.beginH
-      form.endH = data.endH
+      form.value.beginH = data.beginH
+      form.value.endH = data.endH
       ElMessage.success('保存成功')
     } else {
       ElMessage.error(data.msg)

@@ -683,12 +683,16 @@ const userList = {
       },
       dicData: [
         {
-          value: 0,
-          label: '受限'
+          value: 1,
+          label: '正常'
         },
         {
-          value: 1,
-          label: '不受限'
+          value: 0,
+          label: '限制'
+        },
+        {
+          value: 2,
+          label: '白名单'
         }
       ]
     },

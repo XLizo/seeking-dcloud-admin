@@ -2,6 +2,7 @@
 import { ContentWrap } from '@/components/ContentWrap'
 import { onMounted, reactive, ref, toRaw, watch } from 'vue'
 import {
+  adDouble,
   changeDirect,
   userAlipay,
   userBanUser,
@@ -9,9 +10,74 @@ import {
   userDirect,
   userGold,
   userList,
+  userReal,
   userUnban
 } from '@/api/user'
 import { formatCurrency, formatTime } from '@/utils'
+import bracers01 from '@/assets/imgs/equipmentIcon/bracers01.png'
+import bracers02 from '@/assets/imgs/equipmentIcon/bracers02.png'
+import bracers03 from '@/assets/imgs/equipmentIcon/bracers03.png'
+import bracers04 from '@/assets/imgs/equipmentIcon/bracers04.png'
+import clothes01 from '@/assets/imgs/equipmentIcon/clothes01.png'
+import clothes02 from '@/assets/imgs/equipmentIcon/clothes02.png'
+import clothes03 from '@/assets/imgs/equipmentIcon/clothes03.png'
+import clothes04 from '@/assets/imgs/equipmentIcon/clothes04.png'
+import helmet01 from '@/assets/imgs/equipmentIcon/helmet01.png'
+import helmet02 from '@/assets/imgs/equipmentIcon/helmet02.png'
+import helmet03 from '@/assets/imgs/equipmentIcon/helmet03.png'
+import helmet04 from '@/assets/imgs/equipmentIcon/helmet04.png'
+import necklace01 from '@/assets/imgs/equipmentIcon/necklace01.png'
+import necklace02 from '@/assets/imgs/equipmentIcon/necklace02.png'
+import necklace03 from '@/assets/imgs/equipmentIcon/necklace03.png'
+import necklace04 from '@/assets/imgs/equipmentIcon/necklace04.png'
+import orbs01 from '@/assets/imgs/equipmentIcon/orbs01.png'
+import orbs02 from '@/assets/imgs/equipmentIcon/orbs02.png'
+import orbs03 from '@/assets/imgs/equipmentIcon/orbs03.png'
+import orbs04 from '@/assets/imgs/equipmentIcon/orbs04.png'
+import puppet01 from '@/assets/imgs/equipmentIcon/puppet01.png'
+import puppet02 from '@/assets/imgs/equipmentIcon/puppet02.png'
+import puppet03 from '@/assets/imgs/equipmentIcon/puppet03.png'
+import puppet04 from '@/assets/imgs/equipmentIcon/puppet04.png'
+import ritual01 from '@/assets/imgs/equipmentIcon/ritual01.png'
+import ritual02 from '@/assets/imgs/equipmentIcon/ritual02.png'
+import ritual03 from '@/assets/imgs/equipmentIcon/ritual03.png'
+import ritual04 from '@/assets/imgs/equipmentIcon/ritual04.png'
+import sash01 from '@/assets/imgs/equipmentIcon/sash01.png'
+import sash02 from '@/assets/imgs/equipmentIcon/sash02.png'
+import sash03 from '@/assets/imgs/equipmentIcon/sash03.png'
+import sash04 from '@/assets/imgs/equipmentIcon/sash04.png'
+import shoes01 from '@/assets/imgs/equipmentIcon/shoes01.png'
+import shoes02 from '@/assets/imgs/equipmentIcon/shoes02.png'
+import shoes03 from '@/assets/imgs/equipmentIcon/shoes03.png'
+import shoes04 from '@/assets/imgs/equipmentIcon/shoes04.png'
+import token01 from '@/assets/imgs/equipmentIcon/token01.png'
+import token02 from '@/assets/imgs/equipmentIcon/token02.png'
+import token03 from '@/assets/imgs/equipmentIcon/token03.png'
+import token04 from '@/assets/imgs/equipmentIcon/token04.png'
+import treasure01 from '@/assets/imgs/equipmentIcon/treasure01.png'
+import treasure02 from '@/assets/imgs/equipmentIcon/treasure02.png'
+import treasure03 from '@/assets/imgs/equipmentIcon/treasure03.png'
+import treasure04 from '@/assets/imgs/equipmentIcon/treasure04.png'
+import weapons01 from '@/assets/imgs/equipmentIcon/weapons01.png'
+import weapons02 from '@/assets/imgs/equipmentIcon/weapons02.png'
+import weapons03 from '@/assets/imgs/equipmentIcon/weapons03.png'
+import weapons04 from '@/assets/imgs/equipmentIcon/weapons04.png'
+import quality1 from '@/assets/imgs/quality/quality1.png'
+import quality4 from '@/assets/imgs/quality/quality4.png'
+import quality6 from '@/assets/imgs/quality/quality6.png'
+import quality999 from '@/assets/imgs/quality/quality999.png'
+import prop1 from '@/assets/imgs/prop1.png'
+import prop2 from '@/assets/imgs/prop2.png'
+import prop3 from '@/assets/imgs/prop3.png'
+import prop4 from '@/assets/imgs/prop4.png'
+import prop5 from '@/assets/imgs/prop5.png'
+import prop6 from '@/assets/imgs/prop6.png'
+import prop7 from '@/assets/imgs/prop7.png'
+import prop8 from '@/assets/imgs/prop8.png'
+import prop9 from '@/assets/imgs/prop9.png'
+import prop10 from '@/assets/imgs/prop10.png'
+import prop11 from '@/assets/imgs/prop11.png'
+import prop12 from '@/assets/imgs/prop12.png'
 import router from '@/router'
 import userCurd from '@/crud/user'
 import { fundConfig } from '@/api/log'
@@ -20,12 +86,83 @@ import { Back, Edit } from '@element-plus/icons-vue'
 import { r } from '@/data/equip.json'
 import { isArray } from 'lodash-es'
 import { useRoute } from 'vue-router'
-
+import type { TableInstance } from 'element-plus'
+import User from '@/crud/user'
 console.log(r)
-const mapEquip = ref({})
+const equipMapImg = {
+  bracers01,
+  bracers02,
+  bracers03,
+  bracers04,
+  clothes01,
+  clothes02,
+  clothes03,
+  clothes04,
+  helmet01,
+  helmet02,
+  helmet03,
+  helmet04,
+  necklace01,
+  necklace02,
+  necklace03,
+  necklace04,
+  orbs01,
+  orbs02,
+  orbs03,
+  orbs04,
+  puppet01,
+  puppet02,
+  puppet03,
+  puppet04,
+  ritual01,
+  ritual02,
+  ritual03,
+  ritual04,
+  sash01,
+  sash02,
+  sash03,
+  sash04,
+  shoes01,
+  shoes02,
+  shoes03,
+  shoes04,
+  token01,
+  token02,
+  token03,
+  token04,
+  treasure01,
+  treasure02,
+  treasure03,
+  treasure04,
+  weapons01,
+  weapons02,
+  weapons03,
+  weapons04,
+  quality1,
+  quality4,
+  quality6,
+  quality999
+}
+const emptyEquip = {
+  prop1,
+  prop2,
+  prop3,
+  prop4,
+  prop5,
+  prop6,
+  prop7,
+  prop8,
+  prop9,
+  prop10,
+  prop11,
+  prop12
+}
+const mapEquip = ref([])
 for (let i = 1; i <= 12; i++) {
   mapEquip.value[i] = null
 }
+const publicPath = ref(import.meta.env.BASE_URL)
+console.log(publicPath.value, '---')
 // 获取装备列表
 const getEquipment = () => {
   toRaw(cData.value.equip).forEach((item) => {
@@ -47,9 +184,12 @@ const setCurrent = (row) => {
   singleTableRef.value!.setCurrentRow(row)
 }
 const cData = ref({
+  id: 0,
   state: 'false',
   equip: [],
-  propYD: []
+  propYD: [],
+  alipay_valid: null,
+  real_name: null
 })
 const data = reactive({
   list: [],
@@ -66,7 +206,6 @@ const getData = async (param, done?) => {
     pageSize: data.page.pageSize
   })
   const res = _res.data
-  console.log(res, '///')
   data.list = res.list
   data.page.pageSize = res.pageSize
   data.page.currentPage = res.currentPage
@@ -356,6 +495,28 @@ const mapProp = [
   '100049',
   '100016'
 ]
+const handleReal = async () => {
+  const res = await userReal({ id: cData.value.id })
+  if (!res.code) {
+    ElMessage.success('实名成功')
+    cData.value.alipayAccount = res.data.alipayAccount
+    cData.value.realName = res.data.real_name
+  } else {
+    ElMessage.success(res.message)
+  }
+}
+const adSettingModel = ref(false)
+const adSettingForm = ref({})
+const handleSubmitEditAd = async () => {
+  const res = await adDouble({ id: cData.value.id, ...adSettingForm.value })
+  if (!res.code) {
+    ElMessage.success('修改成功')
+    cData.value.watch_double_count = res.data.watch_double_count
+    adSettingModel.value = false
+  } else {
+    ElMessage.error(res.message)
+  }
+}
 </script>
 
 <template>
@@ -494,7 +655,6 @@ const mapProp = [
       <el-table
         ref="singleTableRef"
         :data="data.list"
-        highlight-current-row
         :row-class-name="tableRowClassName"
         @current-change="handleCurrentChange"
         style="
@@ -519,6 +679,12 @@ const mapProp = [
         <el-table-column property="realName" label="真实姓名" width="150" align="center" />
         <el-table-column property="idCard" label="身份证号" width="200" align="center" />
         <el-table-column property="alipayAccount" label="支付宝账号" width="150" align="center" />
+        <el-table-column
+          property="watch_double_count"
+          label="广告奖励翻倍次数"
+          width="150"
+          align="center"
+        />
         <el-table-column property="state" label="状态" align="center">
           <template #default="{ row }">
             <el-tag :type="row.state ? 'danger' : 'success'">{{
@@ -528,8 +694,9 @@ const mapProp = [
         </el-table-column>
         <el-table-column property="is_sms" label="短信状态" width="100" align="center">
           <template #default="{ row }">
-            <el-tag v-if="row.is_sms" type="success">不受限</el-tag>
-            <el-tag v-else type="danger">受限</el-tag>
+            <el-tag v-if="row.is_sms == 1" type="success">正常</el-tag>
+            <el-tag v-if="row.is_sms == 0" type="danger">限制</el-tag>
+            <el-tag v-if="row.is_sms == 2" type="warning">白名单</el-tag>
           </template>
         </el-table-column>
         <el-table-column property="power" label="妖力" align="center" />
@@ -560,7 +727,7 @@ const mapProp = [
         </el-table-column>
         <el-table-column property="createdAt" label="创建时间" width="180" align="center" />
       </el-table>
-      <div class="action" :class="cData ? 'pointer' : ''">
+      <div class="action" :class="cData ? 'pointer' : ''" v-if="cData.id">
         <div class="b1 btn" @click="toProp">
           <div>充值</div>
           <div>Recharge</div>
@@ -573,7 +740,7 @@ const mapProp = [
           <div>直推人变更</div>
           <div>Direct push person change</div>
         </div>
-        <div v-if="cData">
+        <div>
           <div class="b4 btn" v-show="cData.state === 0" @click="handleShowDel('封禁')">
             <div>封禁用户</div>
             <div>Unblock a user</div>
@@ -645,6 +812,7 @@ const mapProp = [
               <div class="item">用户ID:</div>
               <div class="item">邀请码:</div>
               <div class="item">手机号:</div>
+              <div class="item">广告奖励翻倍次数:</div>
               <div class="item">违规次数:</div>
               <div class="item">用户LOG:</div>
             </div>
@@ -652,6 +820,16 @@ const mapProp = [
               <div class="info-item">{{ cData.userId }}</div>
               <div class="info-item">{{ cData.inviteCode }}</div>
               <div class="info-item">{{ cData.mobile }}</div>
+              <div class="info-item" style="display: flex; align-items: center">
+                <div>{{ cData.watch_double_count }}</div>
+                <el-button
+                  style="margin-left: 10px"
+                  type="primary"
+                  :icon="Edit"
+                  :size="'small'"
+                  @click="adSettingModel = true"
+                />
+              </div>
               <div class="info-item" style="color: #d81e06">{{ cData.cheat_num }}</div>
               <div
                 class="info-item"
@@ -665,9 +843,7 @@ const mapProp = [
         <div class="info2">
           <header>
             <div class="i2-title">实名信息</div>
-            <el-button type="primary" :icon="Edit" :disabled="cData.alipayValid"
-              >实名信息</el-button
-            >
+            <el-button @click="handleReal" type="primary" :icon="Edit">实名信息</el-button>
           </header>
           <div class="i2-content">
             <div class="left">
@@ -679,14 +855,14 @@ const mapProp = [
               <div class="item">最后一次登录时间:</div>
             </div>
             <div class="right">
-              <div class="item">{{ cData.realName }}</div>
+              <div class="item">{{ cData.realName ? cData.realName : '--' }}</div>
               <div class="item">
                 <span v-if="cData.alipayValid" style="color: #85bb6b">已实名</span>
                 <span v-else style="color: #ec6565">未实名</span>
               </div>
-              <div class="item">{{ cData.alipayAccount }}</div>
-              <div class="item">{{ cData.idCard }}</div>
-              <div class="item">{{ cData.createdAt }}</div>
+              <div class="item">{{ cData.alipayAccount ? cData.alipayAccount : '--' }}</div>
+              <div class="item">{{ cData.idCard ? cData.idCard : '--' }}</div>
+              <div class="item">{{ cData.createdAt ? cData.createdAt : '--' }}</div>
               <div class="item">{{
                 formatTime(cData.lastLoginTime * 1000, 'yyyy-MM-dd HH:mm:ss')
               }}</div>
@@ -747,6 +923,8 @@ const mapProp = [
         </content-wrap>
         <!--        装备详情-->
         <div class="info5">
+          <!--          mapEquip[item]-->
+          <!--          index + 1-->
           <content-wrap title="装备详情">
             <div style="display: flex; justify-content: center; width: 100%">
               <div class="prop-box">
@@ -756,8 +934,8 @@ const mapProp = [
                   :key="index"
                   :style="{
                     backgroundImage: mapEquip[item]
-                      ? `url('/src/assets/imgs/quality/quality${mapEquip[item][0]}.png')`
-                      : `url('/src/assets/imgs/prop${index + 1}.png')`
+                      ? `url(${equipMapImg[`quality${mapEquip[item][0]}`]})`
+                      : `url(${emptyEquip[`prop${index + 1}`]})`
                   }"
                   style="
                     position: relative;
@@ -768,7 +946,7 @@ const mapProp = [
                 >
                   <img
                     v-if="mapEquip[item]"
-                    :src="`/src/assets/imgs/equipmentIcon/${mapEquip[item][1]}.png`"
+                    :src="equipMapImg[mapEquip[item][1]]"
                     style="width: 70%; height: 70%; margin: auto"
                   />
                   <span
@@ -804,7 +982,7 @@ const mapProp = [
                   <span style="margin-right: 4px">元宝总数量</span>
                   <img src="@/assets/imgs/ingo.png" alt="" style="width: 24px; height: 12px"
                 /></div>
-                <div class="ib-data">{{ !isArray(cData.props) ? cData.props[100000] : 0 }}</div>
+                <div class="ib-data">1{{ !isArray(cData.props) ? cData.props[100000] : 0 }}</div>
               </div>
             </div>
             <div class="ib2">
@@ -920,6 +1098,32 @@ const mapProp = [
       </div>
     </template>
   </el-dialog>
+  <!--  广告奖励翻倍设置-->
+  <el-dialog v-model="adSettingModel" :title="'观看广告奖励翻倍设置'">
+    <el-form :model="adSettingForm">
+      <el-form-item
+        label="观看广告奖励翻倍次数"
+        :label-width="200"
+        :rules="[{ required: true, message: '请输入观看广告奖励翻倍次数', trigger: 'blur' }]"
+      >
+        <el-input v-model="adSettingForm.count" />
+      </el-form-item>
+    </el-form>
+    <template #footer>
+      <div class="dialog-footer">
+        <el-button
+          @click="
+            () => {
+              adSettingModel = false
+              adSettingForm.count = null
+            }
+          "
+          >取消</el-button
+        >
+        <el-button type="primary" @click="handleSubmitEditAd"> 确认 </el-button>
+      </div>
+    </template>
+  </el-dialog>
 </template>
 
 <style scoped lang="less">
@@ -935,7 +1139,7 @@ const mapProp = [
   display: flex;
   box-sizing: border-box;
   .left {
-    width: 50%;
+    width: 45%;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -970,17 +1174,19 @@ const mapProp = [
     }
   }
   .right {
-    width: 50%;
+    width: 55%;
     display: flex;
     align-items: center;
     justify-content: flex-start;
     padding-top: 24px;
+    position: relative;
+    right: 15px;
     .inner-left {
-      width: 30%;
+      width: 55%;
       margin-right: 4.5px;
     }
     .inner-right {
-      width: 70%;
+      width: 40%;
       margin-left: 4.5px;
       & div:last-child {
         font-size: 16px;
@@ -1005,7 +1211,7 @@ const mapProp = [
 
       .item,
       .info-item {
-        margin-bottom: 18px;
+        margin-bottom: 13px;
       }
       .item {
         font-size: 16px;
@@ -1493,10 +1699,10 @@ const mapProp = [
   }
 }
 :deep(.el-table .el-table__body-wrapper tr:nth-child(odd) td) {
-  background-color: #f8f8f8; /* 奇数行背景颜色 */
+  //background-color: #f8f8f8; /* 奇数行背景颜色 */
 }
 :deep(.el-table__body-wrapper .success-row td) {
-  background-color: var(--el-color-primary-light-9) !important;
+  background-color: #0597ff !important;
 }
 :deep(.el-tabs__nav-wrap) {
   width: 280px;

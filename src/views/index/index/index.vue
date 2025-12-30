@@ -2,21 +2,25 @@
 import { ContentWrap } from '@/components/ContentWrap'
 import { bigData, getIndexInfo } from '@/api/index'
 import { onMounted, reactive, ref, toRaw, watch } from 'vue'
-import IndexSCard from '@/views/index/index/components/indexSCard.vue'
-import IndexSCard3 from '@/views/index/index/components/indexSCard3.vue'
-import IndexSCard2 from '@/views/index/index/components/indexSCard2.vue'
-import IndexChart4 from '@/views/index/index/components/indexChart4.vue'
-import IndexChart6 from '@/views/index/index/components/index-chart6.vue'
+import UserCard from '@/views/index/index/components/userCard.vue'
+import IndexSCard3 from '@/views/index/index/components/userOtherData.vue'
+import IndexSCard2 from '@/views/index/index/components/propChart.vue'
+import IndexChart4 from '@/views/index/index/components/adChart.vue'
+import IndexChart6 from '@/views/index/index/components/levelChart.vue'
 import { formatCurrency } from '../../../utils'
 import router from '@/router'
 import { indexConfig } from '@/data/indexConfig'
+import LevelChart from '@/views/index/index/components/levelChart.vue'
+import AdChart from '@/views/index/index/components/adChart.vue'
+import PropChart from '@/views/index/index/components/propChart.vue'
+import UserOtherData from '@/views/index/index/components/userOtherData.vue'
 
 defineOptions({
   name: 'IndexData'
 })
 const data = reactive({
   userCount: '',
-  Jackpot: '',
+  Jackpot: '', // 神驹令
   userCountValid: '',
   userRatSum: '',
   callbackCount: '',
@@ -100,7 +104,6 @@ const filterPropSum = ref(Array(9))
 const filterPropYD = ref(Array(9))
 // 用户详情
 const getDetail = (id) => {
-  console.log(id)
   router.push({ name: 'UserList', query: { id: id } })
 }
 const mapProp = [
@@ -115,63 +118,32 @@ const mapProp = [
   '100016'
 ]
 // 道具
-const option1 = ref({
+const propsOption = ref({
   ...indexConfig.propsOption
 })
 // 用户等级
-const option2 = ref({
+const levelOption = ref({
   ...indexConfig.levelOption
 })
 // 广告表盘1
-const option3 = ref({
+const adOption1 = ref({
   ...indexConfig.adOption1
 })
 // 广告表盘2
-const option4 = ref({
+const adOption2 = ref({
   ...indexConfig.adOption2
 })
 // 广告表盘3
-const option5 = ref({
+const adoption3 = ref({
   ...indexConfig.adoption3
 })
-// 注册 实名
-const option6 = ref({
-  ...indexConfig.registerReelOption
+// 注册
+const registerOption = ref({
+  ...indexConfig.registerOption
 })
-
-const option7 = ref({
-  grid: {
-    top: '10%', // 顶部留白百分比
-    left: '0%',
-    right: '7%',
-    bottom: '0%', // 底部留白百分比
-    height: '80%', // 绘图区高度百分比
-    containLabel: true
-  },
-  xAxis: {
-    show: false,
-    type: 'category',
-    boundaryGap: false,
-    data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-  },
-  yAxis: {
-    type: 'value',
-    show: false
-  },
-  series: [
-    {
-      data: [1, 10, 20, 11, 33, 22, 1, 11, 33, 22, 55, 11, 33, 22, 1],
-      lineStyle: {
-        color: '#80D79E' // 设置折线颜色为红色
-      },
-      type: 'line',
-      smooth: true,
-      symbol: 'none', // 隐藏折线上的坐标点,
-      areaStyle: {
-        color: '#F2FFF8'
-      }
-    }
-  ]
+// 实名
+const reelOption = ref({
+  ...indexConfig.reelOption
 })
 const getData = () => {
   getIndexInfo().then((res) => {
@@ -187,8 +159,9 @@ const getData = () => {
     data.info3.data3.value = res.data.cheat.yesterday_user_cheat
     data.relation = res.data.Relation
     data.ad = res.data.adverLog
+    // 作弊比例
     data.info3.percent =
-      res.data.cheat.today_user_cheat === res.data.cheat.yesterday_user_cheat
+      Number(res.data.cheat.yesterday_user_cheat) === 0
         ? 0
         : ((res.data.cheat.today_user_cheat - res.data.cheat.yesterday_user_cheat) /
             Number(res.data.cheat.yesterday_user_cheat)) *
@@ -212,40 +185,40 @@ const getData = () => {
         ]
       }
     })
-    option1.value.yAxis.data = filterPropSum.value.map((item) => item.name)
-    option1.value.series[0].data = filterPropSum.value.map((item) => item.num)
-    option2.value.series[0].data = data.level.map((item) => item.user_count)
+    propsOption.value.yAxis.data = filterPropSum.value.map((item) => item.name)
+    propsOption.value.series[0].data = filterPropSum.value.map((item) => item.num)
+    levelOption.value.series[0].data = data.level.map((item) => item.user_count)
     data.info4.data1.value = res.data.login.today_user_login
     data.info4.data2.value = res.data.login.today_user_login
     data.info4.data3.value = res.data.login.yesterday_user_login
-    option3.value.series[0].data[0].value = res.data.adverLog.yesterday_adverLog
-    option4.value.series[0].data[0].value = res.data.adverLog.total_adverLog
-    option5.value.series[0].data[0].value = res.data.adverLog.today_adverLog
+    adOption1.value.series[0].data[0].value = res.data.adverLog.yesterday_adverLog
+    adOption2.value.series[0].data[0].value = res.data.adverLog.total_adverLog
+    adoption3.value.series[0].data[0].value = res.data.adverLog.today_adverLog
     data.register = res.data.user
-    console.log(option5.value.series[0].data.value)
     data.info4.percent =
-      res.data.login.yesterday_user_login === 0
+      Number(res.data.login.yesterday_user_login) === 0
         ? 0
         : ((res.data.login.today_user_login - res.data.login.yesterday_user_login) /
             res.data.login.yesterday_user_login) *
           100
     toggleData()
     // 注册实名 七天数据
-    option6.value.series[0].data = res.data.user.user_data
-    option7.value.series[0].data = res.data.auth.user_data
+    registerOption.value.series[0].data = res.data.user.user_data
+    reelOption.value.series[0].data = res.data.auth.user_data
   })
 }
 const propConfig = [
-  '灵纹石总数量', // 105040
-  '玄冰铁总数量', // 100047
-  '五灵石总数量', // 100055
-  '龙鳞玉总数量', // 105022
-  '紫灵晶总数量', // 105016
-  '赤炎晶总数量', // 105029
-  '灵叶总数量', // 100007
-  '金莲总数量', // 100049
-  '灵册总数量' // 100016
+  '灵纹石总数量',
+  '玄冰铁总数量',
+  '五灵石总数量',
+  '龙鳞玉总数量',
+  '紫灵晶总数量',
+  '赤炎晶总数量',
+  '灵叶总数量',
+  '金莲总数量',
+  '灵册总数量'
 ]
+// 直推间推切换
 const activeName = ref('second')
 const isDirect = ref(true)
 const handleToggle = () => {}
@@ -282,13 +255,13 @@ getData()
   <div class="container">
     <section class="section1" style="margin-right: 10px">
       <div style="display: flex">
-        <index-s-card :option="option6" :data="data.info1" style="margin-right: 11px" />
-        <index-s-card :option="option7" :data="data.info2" :type="'2'" />
+        <user-card :option="registerOption" :data="data.info1" style="margin-right: 11px" />
+        <user-card :option="reelOption" :data="data.info2" :type="'2'" />
       </div>
-      <index-s-card2 :option="option1" />
+      <prop-chart :option="propsOption" />
       <div class="chart3">
-        <index-s-card3 :data="data.info3" style="margin-right: 11px" />
-        <index-s-card3 :data="data.info4" />
+        <user-other-data :data="data.info3" style="margin-right: 11px" />
+        <user-other-data :data="data.info4" />
       </div>
       <div class="card4">
         <img src="@/assets/imgs/card4_icon.png" style="width: 22px; height: 23px" />
@@ -312,10 +285,10 @@ getData()
         </div>
       </div>
       <div class="chart4">
-        <index-chart4 :option="option3" :chart-size="'small'" class="c1" :type="'type1'" />
-        <index-chart4 :option="option4" :chart-size="'big'" class="c2" :type="'type2'" />
-        <index-chart4
-          :option="option5"
+        <ad-chart :option="adOption1" :chart-size="'small'" class="c1" :type="'type1'" />
+        <ad-chart :option="adOption2" :chart-size="'big'" class="c2" :type="'type2'" />
+        <ad-chart
+          :option="adoption3"
           :chart-size="'small'"
           class="c3"
           :type="'type3'"
@@ -350,7 +323,7 @@ getData()
           </div>
         </div>
       </div>
-      <index-chart6 :option="option2" />
+      <level-chart :option="levelOption" />
     </section>
     <section class="section3">
       <div
@@ -458,53 +431,16 @@ getData()
             <span
               v-if="data.ingoPercent >= 0"
               style="font-weight: bold; font-size: 24px; color: #67b580"
-              >{{ Math.abs(data.ingoPercent) }}%</span
+              >{{ Math.abs(Number(data.ingoPercent).toFixed(2)) }}%</span
             >
             <span v-else style="font-weight: bold; font-size: 24px; color: #d81e06"
-              >{{ Math.abs(data.ingoPercent) }}%</span
+              >{{ Math.abs(Number(data.ingoPercent).toFixed(2)) }}%</span
             >
           </div>
         </div>
       </div>
     </section>
   </div>
-
-  <!--  <ContentWrap :title="''">-->
-  <!--    <el-card>-->
-  <!--      <template #header>-->
-  <!--        <div class="card-header">-->
-  <!--          <span>全网数据</span>-->
-  <!--        </div>-->
-  <!--      </template>-->
-  <!--      <el-row>-->
-  <!--        <el-col :span="8">-->
-  <!--          <el-statistic title="全网注册用户数" :value="data.userCount" />-->
-  <!--        </el-col>-->
-  <!--        <el-col :span="8">-->
-  <!--          <el-statistic title="全网有效注册用户数" :value="data.userCountValid" />-->
-  <!--        </el-col>-->
-  <!--        <el-col :span="8">-->
-  <!--          <el-statistic title="全网鼠宝数量" :value="data.userRatSum" />-->
-  <!--        </el-col>-->
-  <!--      </el-row>-->
-  <!--      <h3>全网道具统计</h3>-->
-  <!--      <el-row>-->
-  <!--        <el-col :span="8">-->
-  <!--          <div v-for="(item, index) in Object.entries(data.propSum)" :key="index">-->
-  <!--            <span style="width: 100px">{{ data.condition?.propName[item[0]] }}</span>-->
-  <!--            :-->
-  <!--            <span>{{ item[1] }}</span>-->
-  <!--          </div>-->
-  <!--        </el-col>-->
-  <!--      </el-row>-->
-  <!--      <h3>七日广告回调统计</h3>-->
-  <!--      <el-row :gutter="21">-->
-  <!--        <el-col :span="3" v-for="(item, index) in Object.entries(data.callbackCount)" :key="index">-->
-  <!--          <el-statistic :title="item[0]" :value="item[1]" />-->
-  <!--        </el-col>-->
-  <!--      </el-row>-->
-  <!--    </el-card>-->
-  <!--    </ContentWrap>-->
 </template>
 
 <style scoped lang="less">

@@ -99,3 +99,7 @@ export const userCancelSMS = (data) => {
 export const userDirect = (data) => {
   return request.post({ url: '/admin/user/getRelation', data })
 }
+// 广告奖励翻倍
+export const adDouble = (data) => {
+  return request.post({ url: '/admin/user/setCount', data })
+}

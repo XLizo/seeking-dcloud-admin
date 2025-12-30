@@ -86,5 +86,31 @@ export default [
         data: null
       }
     }
+  },
+  // 管理员登录接口 (新增)
+  {
+    url: '/admin/login',
+    method: 'post',
+    timeout,
+    response: ({ body }) => {
+      const { username, password } = body
+
+      // 验证用户名密码
+      if (username === 'admin' && password === 'admin') {
+        return {
+          code: SUCCESS_CODE,
+          data: {
+            token: 'mock-admin-token-' + Date.now()
+          },
+          message: '登录成功'
+        }
+      } else {
+        return {
+          code: 500,
+          data: null,
+          message: '用户名或密码错误'
+        }
+      }
+    }
   }
 ]

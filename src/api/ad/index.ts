@@ -23,3 +23,11 @@ export const delAd = (data: { id: string }) => {
 export const adDetail = (data: { id: string }) => {
   return request.post({ url: '/admin/adver/detail', data })
 }
+// 获取双倍间隔时间
+export const getDoubleTime = (data) => {
+  return request.post({ url: '/admin/config/getDoubleTime', data })
+}
+// 设置双倍间隔时间
+export const setDoubleTime = (data) => {
+  return request.post({ url: '/admin/config/doubleTimeSet', data })
+}

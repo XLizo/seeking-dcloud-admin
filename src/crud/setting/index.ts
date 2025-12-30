@@ -2,7 +2,6 @@ import { useAdConfig } from '@/store/modules/adConfig'
 import setting from '@/api/setting'
 
 const adConfig = useAdConfig()
-console.log(adConfig.getAdChannel)
 // 列表内容
 const ad: CrudType = {
   menu: true,
@@ -98,6 +97,10 @@ const sms: CrudType = {
           label: '有效'
         }
       ]
+    },
+    {
+      label: '验证码',
+      prop: 'code'
     },
     {
       label: '发送时间',

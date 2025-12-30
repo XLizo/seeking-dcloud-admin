@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { ContentWrap } from '@/components/ContentWrap'
-import { onMounted, Ref, ref } from 'vue'
+import { onMounted, Ref, ref, toRaw } from 'vue'
 import setting from '@/api/setting'
 import { ElMessage } from 'element-plus'
+import { hasOwnProperty } from 'eslint-plugin-prettier'
+import { PATH_URL } from '@/axios/service'
 
 defineOptions({
   name: 'SMSConfig'
@@ -23,6 +25,7 @@ const getConfig = async (key) => {
   }
   if (first.value) {
     cType = await setting.sms()
+    console.log(cType, '--')
     form.value.key = cType.data
   } else {
     cType.data = key
@@ -42,11 +45,13 @@ const handleSubmit = async () => {
     _form.user_name = form.value.user_name
     _form.api_key = form.value.api_key
     _form.api_url = form.value.api_url
+    _form.sign_name = form.value.sign_name
   } else {
     _form.key = 'aliSms'
     _form.access_key = form.value.access_key
     _form.access_secret = form.value.access_secret
     _form.sign_name = form.value.sign_name
+    _form.TemplateCode = form.value.TemplateCode
   }
   const res = await setting.setSMSConfig(_form)
   if (res.code === 0) {
@@ -89,25 +94,63 @@ onMounted(async () => {
           </el-radio-group>
         </el-form-item>
         <div v-if="form.key === 'baoSms'">
-          <el-form-item :label="'用户名'" :label-width="200" required>
+          <el-form-item
+            :label="'用户名'"
+            :label-width="200"
+            :rules="[{ required: true, message: '请输入用户名', trigger: 'blur' }]"
+          >
             <el-input v-model="form.user_name" />
           </el-form-item>
-          <el-form-item :label="'api_key'" :label-width="200" required>
+          <el-form-item
+            :label="'api_key'"
+            :label-width="200"
+            :rules="[{ required: true, message: '请输入api_key', trigger: 'blur' }]"
+          >
             <el-input v-model="form.api_key" />
           </el-form-item>
-          <el-form-item :label="'短信接口地址'" :label-width="200" required>
+          <el-form-item
+            :label="'短信接口地址'"
+            :label-width="200"
+            :rules="[{ required: true, message: '请输入短信接口地址', trigger: 'blur' }]"
+          >
             <el-input v-model="form.api_url" />
+          </el-form-item>
+          <el-form-item
+            :label="'签名'"
+            :label-width="200"
+            :rules="[{ required: true, message: '请输入签名', trigger: 'blur' }]"
+          >
+            <el-input v-model="form.sign_name" />
           </el-form-item>
         </div>
         <div v-if="form.key === 'aliSms'">
-          <el-form-item :label="'access_key'" :label-width="200" required>
+          <el-form-item
+            :label="'access_key'"
+            :label-width="200"
+            :rules="[{ required: true, message: '请输入access_key', trigger: 'blur' }]"
+          >
             <el-input v-model="form.access_key" />
           </el-form-item>
-          <el-form-item :label="'access_secret'" :label-width="200" required>
+          <el-form-item
+            :label="'access_secret'"
+            :label-width="200"
+            :rules="[{ required: true, message: '请输入access_secret', trigger: 'blur' }]"
+          >
             <el-input v-model="form.access_secret" />
           </el-form-item>
-          <el-form-item :label="'签名'" :label-width="200" required>
+          <el-form-item
+            :label="'签名'"
+            :label-width="200"
+            :rules="[{ required: true, message: '请输入签名', trigger: 'blur' }]"
+          >
             <el-input v-model="form.sign_name" />
+          </el-form-item>
+          <el-form-item
+            :label="'模板ID/Code'"
+            :label-width="200"
+            :rules="[{ required: true, message: '请输入模板ID/Code', trigger: 'blur' }]"
+          >
+            <el-input v-model="form.TemplateCode" />
           </el-form-item>
         </div>
         <div v-if="form.key" style="max-width: 200rpx; display: flex; justify-content: center">

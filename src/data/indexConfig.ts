@@ -404,8 +404,8 @@ export const indexConfig = {
       }
     ]
   },
-  // 注册实名
-  registerReelOption: {
+  // 注册
+  registerOption: {
     grid: {
       top: '10%', // 顶部留白百分比
       left: '0%',
@@ -435,6 +435,41 @@ export const indexConfig = {
         symbol: 'none', // 隐藏折线上的坐标点,
         areaStyle: {
           color: '#d9e4f8'
+        }
+      }
+    ]
+  },
+  // 实名
+  reelOption: {
+    grid: {
+      top: '10%', // 顶部留白百分比
+      left: '0%',
+      right: '7%',
+      bottom: '0%', // 底部留白百分比
+      height: '80%', // 绘图区高度百分比
+      containLabel: true
+    },
+    xAxis: {
+      show: false,
+      type: 'category',
+      boundaryGap: false,
+      data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+    },
+    yAxis: {
+      type: 'value',
+      show: false
+    },
+    series: [
+      {
+        data: [1, 10, 20, 11, 33, 22, 1, 11, 33, 22, 55, 11, 33, 22, 1],
+        lineStyle: {
+          color: '#80D79E'
+        },
+        type: 'line',
+        smooth: true,
+        symbol: 'none',
+        areaStyle: {
+          color: '#F2FFF8'
         }
       }
     ]
